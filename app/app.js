@@ -124,14 +124,14 @@
 
   screens.home = () => {
     const has = state.stage === 'approved';
-    return `<header class="top"><div class="brandline"><img class="logo" src="assets/wv.svg" alt="" width="34" height="20"><span class="wordmark">${PRODUCT}</span><span class="endorse">by ${ISSUER}</span></div>
-      <div class="top-row" style="margin-top:14px"><h1>Olá</h1></div><p>${has ? 'Seu cartão está ativo.' : 'Seu primeiro cartão começa aqui.'}</p></header>
-    <div class="content">
+    return `<header class="top navy"><div class="brandline"><img class="logo" src="assets/wv-white.svg" alt="" width="34" height="20"><span class="wordmark">${PRODUCT}</span><span class="endorse">by ${ISSUER}</span></div>
+      <div class="top-row" style="margin-top:14px"><h1>Olá</h1></div><p>${has ? 'Seu cartão está ativo.' : 'Seu primeiro cartão começa aqui.'}</p>
       <form class="search" role="search" data-form="search">
         <label for="q" style="position:absolute;left:-9999px">Buscar</label>
         <input id="q" name="q" type="search" placeholder="Buscar (ex.: cartão)" autocomplete="off">
         <button class="btn dark" aria-label="Buscar">${ic('search')}</button>
-      </form>
+      </form></header>
+    <div class="content">
       ${has ? `<section class="card hero"><span class="tag">Seu cartão</span><p>Limite disponível</p><div class="big">${brl(state.card.limit)}</div>
         <button class="btn primary" data-go="#/cartao">Abrir central do cartão</button></section>`
       : `<section class="card hero" aria-labelledby="ofh"><span class="tag">Entre nessa onda</span>
@@ -170,7 +170,7 @@
 
   screens.oferta = () => {
     track('offer_view');
-    return `${top(PRODUCT, `Seu primeiro cartão de crédito, emitido pelo ${ISSUER}`, { back: '#/home' })}
+    return `${top(PRODUCT, `Seu primeiro cartão de crédito, emitido pelo ${ISSUER}`, { back: '#/home', navy: true })}
     <div class="content">
       <section class="card">
         <div class="kv"><span>Anuidade</span><b>R$ 0, sempre</b></div>
@@ -182,7 +182,7 @@
       </section>
       <section class="card">
         <h2>Descontos em apps que você usa</h2>
-        ${PERKS.map((p) => `<div class="perk"><div class="ic">${ic(p.ic)}</div><div class="txt"><h3>${p.name}</h3><p>${p.desc}</p></div></div>`).join('')}
+        ${PERKS.map((p) => `<div class="perk"><div class="ic t-${p.id}">${ic(p.ic)}</div><div class="txt"><h3>${p.name}</h3><p>${p.desc}</p></div></div>`).join('')}
         <p class="small" style="margin-top:6px">Parceiros em definição. Benefícios ilustrativos.</p>
       </section>
       <section class="card">
@@ -267,7 +267,7 @@
   screens.aprovado = () => {
     const c = state.card;
     if (!c) return screens.home();
-    return `${top('Cartão aprovado', 'Seu cartão virtual já está liberado.', { navy: true })}
+    return `${top('Cartão aprovado', 'Seu cartão virtual já está liberado.', {})}
     <div class="content">
       ${vcard(c)}
       <div class="notice ok">${ic('bolt', 'sm')}<span><b>Pronto para usar agora</b> em compras online e em apps. O cartão físico chega em até 10 dias úteis.</span></div>
@@ -315,8 +315,8 @@
       <section class="card" aria-labelledby="dsc"><h2 id="dsc">Descontos em apps</h2><p>Quais destes você usaria? Toque em “Tenho interesse”.</p>
         ${PERKS.map((p) => {
           const on = state.interests.includes(p.id);
-          return `<div class="perk"><div class="ic">${ic(p.ic)}</div><div class="txt"><h3>${p.name}</h3><p>${p.desc}</p></div>
-            ${on ? `<span class="pill">${ic('check', 'sm')}Anotado</span>` : `<button class="btn ghost sm" data-interest="${p.id}" aria-label="Tenho interesse em ${p.name}">Tenho interesse</button>`}</div>`;
+          return `<div class="perk stack"><div class="ic t-${p.id}">${ic(p.ic)}</div><div class="txt"><h3>${p.name}</h3><p>${p.desc}</p>
+            <div class="act">${on ? `<span class="pill">${ic('check', 'sm')}Anotado</span>` : `<button class="btn ghost sm" data-interest="${p.id}" aria-label="Tenho interesse em ${p.name}">Tenho interesse</button>`}</div></div></div>`;
         }).join('')}
         <p class="small" style="margin-top:6px">Parceiros em definição. Vamos te avisar quando o desconto estiver ativo.</p></section>
       <button class="btn dark" data-go="#/trilha">Como aumentar meu limite</button>
