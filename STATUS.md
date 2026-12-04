@@ -15,13 +15,17 @@ Atualizado: 04/12/2026 · Quadro: https://trello.com/b/LNj0XSvu/meu-quadro-do-tr
 - 12 Fluxo (`entregaveis/fluxo.mmd`, `entregaveis/img/fluxo-f1-f4.png`) e wireframes (`entregaveis/img/wireframes-baixa-fidelidade.png`); 19 prints do v1 em `testes/prints/v1/`
 - 18 Tecnologias (`entregaveis/tecnologias.md`)
 - 25 Problem statement e persona (`entregaveis/secao0-contexto-ajustes.md`)
+- 17 Acabamento de UI: visual v1.2.1, logo WV e fonte BB local (movido para Homologado em 04/12)
 
 ## Em andamento
 - ✅ Publicado: https://danmelo7.github.io/primeiro-cartao-prototipo/ (repo: https://github.com/danmelo7/primeiro-cartao-prototipo)
 - Testes de usabilidade (D e G, 05 e 06/12)
 
 ## Backlog
-14 a 17, 19 a 24, 26 a 28
+14 a 16, 19 a 24, 26 a 28
+
+## Trello (atualizado em 04/12, 12h50)
+Comentários com links nos cards 2, 3, 5, 6, 12, 13, 14, 15, 17, 18 e 25. **Pendente (Danilo):** anexar à mão no card 5 o Kit em PDF e o vídeo de simulação, que ficam em `pesquisa/`. O conector do Trello não envia arquivos.
 
 ## Decisões registradas
 | Data | Decisão | Base |
