@@ -15,7 +15,7 @@ Coleta do questionário: **9 a 30 de setembro de 2026**, 68 respostas, amostra p
 
 > Jovens de 18 a 29 anos em início de vida financeira, **que ainda não são clientes do Banco do Brasil**, escolhem o primeiro cartão de crédito em bancos digitais, que aprovam rápido pelo celular, sem anuidade e sem exigir conta. Como o primeiro cartão tende a virar o principal, o Ourocard perde esse jovem **antes mesmo do acesso**: a oferta é pouco visível, o pedido exige abrir conta corrente e passa por dez telas, e os benefícios valorizam volume de gasto, e não o dia a dia de quem gasta pouco. Isso compromete a renovação da base do BB e entrega aos concorrentes o relacionamento de longo prazo com a próxima geração.
 >
-> **Como podemos fazer o jovem de 18 a 29 anos que ainda não é cliente do BB escolher o Ourocard como seu primeiro cartão e mantê-lo como principal?**
+> **Como podemos fazer o jovem de 18 a 29 anos que ainda não é cliente do BB escolher o Wave, cartão de crédito do Banco do Brasil, como seu primeiro cartão e mantê-lo como principal?**
 
 **O que mudou em relação à Fase 2 [E]:** (1) a descoberta da Fase 2 (a perda é na atração, não na retenção) passa a estar no próprio enunciado, como pediu a avaliação; (2) o público deixa de ser "correntistas sem cartão" e passa a ser **quem ainda não é cliente**. Motivo: o jovem que já é correntista já tem uma porta de entrada no BB, enquanto quem não é cliente escolhe o primeiro cartão em outro banco. Nas entrevistas, E2 e E3 nunca tiveram relação com o BB e o primeiro cartão de E3 veio de um banco digital.
 

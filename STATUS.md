@@ -30,7 +30,9 @@ Atualizado: 04/12/2026 · Quadro: https://trello.com/b/LNj0XSvu/meu-quadro-do-tr
 | 04/12 | F2: pedido **sem abrir conta corrente**, em 3 telas | Dor nº 1 da adesão na Fase 2 ("exige abertura de conta corrente") |
 | 04/12 | Persona única: **Camila (Fase 2) atualizada com E2 e E3**. Responde ao pedido da avaliação ("entre as identificadas") e é coerente com o público não correntista | Decisão do Danilo |
 | 04/12 | **Identidade visual v1.1: "startup dentro do banco".** Azul como cor principal, amarelo só em detalhes (chip do cartão), ícones de traço fino (estilo Lucide, ISC) no lugar de emojis, selo "by Banco do Brasil" e "emitido pelo Banco do Brasil" para dar credibilidade. Tons de azul e fonte provisórios até o manual da marca chegar | Pedido do Danilo em 04/12 |
-| 04/12 | Nome do produto no protótipo: "Ourocard Jovem" (nome provisório) | A Fase 2 previa que a ampliação de público poderia mudar o nome |
+| 04/12 | **Identidade visual v1.2, a partir do manual da marca BB** (pasta `insumos/marca`). Cores: Azul #465EFF principal, Azul escuro #3333BD de profundidade, Azul claro #54DCFC só decorativo; amarelo só no chip do cartão. Contrastes conforme a tabela WCAG do BB. Fontes: BB Títulos nos títulos e BB Textos no corpo. Ícones próprios de traço 1,5, sem os ícones oficiais do BB (cheios e institucionais). Interface mais limpa, sem bolhas coloridas nem sombras pesadas. Textos seguem o tom de voz BB para jovens: "a gente", sem imperativos, olhar positivo | Manual, paleta e contraste [F]. Pesquisa interna "Personas Jovens": o jovem adulto rejeita o app poluído e o "forçar ser jovem" e confia na solidez do banco [F]. O guia de tom de voz para o público jovem [F] |
+| 04/12 | A fonte BB é proprietária ("© 2020 Banco do Brasil S.A. All rights reserved", Fabio Haag Type) e **não vai para o repositório público**. Ela aparece nos prints, no PDF e no vídeo (carregada localmente de `app/fonts/`, ignorada pelo Git). O site público usa a fonte do sistema | Metadados do arquivo da fonte [F]. Não há arquivo de licença no pacote [?] |
+| 04/12 | Nome do produto: **Wave**, by Banco do Brasil (decisão do Danilo; substitui "Ourocard Jovem") | Nome próprio, jovem e com cara de startup. O BB entra só como endosso de credibilidade. A pesquisa interna do BB com jovens adultos mostra confiança no banco e rejeição à cara institucional. A disponibilidade no INPI, de domínio e nas lojas não foi verificada [?] |
 | 04/12 | Benefícios com categorias genéricas (apps de corrida, streaming, delivery), sem marcas de parceiros | Parcerias não existem; evita sugerir acordo real |
 | 04/12 | Testes moderados por videochamada usando o modo teste embutido (`?teste=1`); Maze e Useberry registrados como alternativas | Grátis, sem conta, gera CSV |
 | 04/12 | Período de coleta da Fase 2: **9 a 30/09/2026** | Decisão do Danilo (relatório) |
@@ -42,7 +44,7 @@ Atualizado: 04/12/2026 · Quadro: https://trello.com/b/LNj0XSvu/meu-quadro-do-tr
 - (resolvido) Login no GitHub feito em 04/12 (conta danmelo7).
 - (resolvido) Roteiro das entrevistas e feedback da Fase 2 recebidos. Questionário: link do Google Forms recebido (anexo a montar).
 - Participantes dos testes de usabilidade (3 a 5), a convidar por D e G.
-- Manual da marca, fonte e paleta: o Danilo baixa do brandzonebb.com.br para `insumos/marca/`. Antes de publicar a fonte no site público, conferir a licença.
+- (resolvido) Manual da marca analisado em 04/12. Fonte proprietária: só uso local (ver decisões).
 
 ## Feedback da Fase 2 (nota 90/90) · o que a Fase 3 precisa responder
 | Sugestão da avaliadora | Onde respondemos | Status |

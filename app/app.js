@@ -3,41 +3,45 @@
 (function () {
   'use strict';
 
-  const VERSION = 'v1';
+  const VERSION = 'v1';  // visual 1.2
   const KEY_STATE = 'pc_state';
   const KEY_EVENTS = 'pc_events';
   const KEY_TEST = 'pc_test_results';
   const KEY_TESTCFG = 'pc_test_cfg';
 
-  // ---------- Ícones (traço fino, desenho baseado no Lucide, licença ISC) ----------
+  // ---------- Ícones: traço 1,5, geometria mínima, sem preenchimento (desenho próprio, inspirado no Lucide, ISC) ----------
   const ICONS = {
-    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
-    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-    card: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h3"/>',
-    trend: '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    home: '<path d="M4 10 12 4l8 6v9.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+    card: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/>',
+    trend: '<path d="M4 17 10 11l3.5 3.5L20 8"/><path d="M15 8h5v5"/>',
     back: '<path d="M15 18 9 12l6-6"/>',
-    car: '<path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.5h6.8a2 2 0 0 1 1.8 1.3L19 11v5"/><path d="M4 16h16v2a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-2M7.5 16v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2"/><path d="M5 11h14"/><circle cx="8" cy="13.5" r=".6"/><circle cx="16" cy="13.5" r=".6"/>',
-    play: '<rect x="2.5" y="4.5" width="19" height="13" rx="2.5"/><path d="m10.5 8.5 4 2.5-4 2.5z"/><path d="M8 21h8"/>',
-    bag: '<path d="M5 8h14l-1 12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
-    check: '<path d="M20 6 9 17l-5-5"/>',
-    pix: '<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>',
-    userplus: '<path d="M15 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7.5" r="3.5"/><path d="M19 8v6M22 11h-6"/>',
-    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2.3-2.4 2.3"/><path d="M12 16.5h.01"/>',
-    info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4.5"/><path d="M12 8h.01"/>',
-    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    shield: '<path d="M12 21s-7-3-7-9V5.5L12 3l7 2.5V12c0 6-7 9-7 9z"/><path d="m9 12 2 2 4-4"/>',
-    cap: '<path d="M22 9.5 12 5 2 9.5 12 14z"/><path d="M6 11.5V16c3 2.5 9 2.5 12 0v-4.5"/>',
-    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m9.5 15 1.8 1.8 3.2-3.3"/>',
-    bolt: '<path d="M13 3 5 13.5h6L10.5 21 19 10.5h-6z"/>',
-    arrowdown: '<path d="M12 5v14"/><path d="m6 13 6 6 6-6"/>',
-    bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
-    alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><path d="M12 16h.01"/>',
-    chevron: '<path d="m9 6 6 6-6 6"/>'
+    car: '<circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="6.5" r="2"/><path d="M8.5 17.5H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
+    play: '<circle cx="12" cy="12" r="8.5"/><path d="M10.5 9v6l4.5-3z"/>',
+    bag: '<path d="M5.5 8.5h13l-.9 11a1 1 0 0 1-1 .9H7.4a1 1 0 0 1-1-.9z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/>',
+    check: '<path d="M19 7 9.5 16.5 5 12"/>',
+    pix: '<path d="M12 3.5 20.5 12 12 20.5 3.5 12z"/>',
+    userplus: '<circle cx="10" cy="8" r="3.5"/><path d="M3.5 19.5a6.5 6.5 0 0 1 11-4.7"/><path d="M18.5 14v6M15.5 17h6"/>',
+    help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 2-2.2 3"/><path d="M12 16.6v.1"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 7.9v.1"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    shield: '<path d="M12 20.5s-6.5-2.6-6.5-8.2V6L12 3.5 18.5 6v6.3c0 5.6-6.5 8.2-6.5 8.2z"/>',
+    cap: '<path d="M21 9.5 12 5 3 9.5 12 14z"/><path d="M7 11.8V16c2.8 2 7.2 2 10 0v-4.2"/>',
+    calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M8.5 3.5v4M15.5 3.5v4M4 10h16"/>',
+    bolt: '<path d="M13 3.5 6 13h5.5L11 20.5 18 11h-5.5z"/>',
+    arrowdown: '<path d="M12 5v14"/><path d="m6.5 13.5 5.5 5.5 5.5-5.5"/>',
+    bell: '<path d="M6.5 16v-5a5.5 5.5 0 0 1 11 0v5l1.5 1.5H5z"/><path d="M10.2 20a2 2 0 0 0 3.6 0"/>',
+    alert: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.8V13"/><path d="M12 16.1v.1"/>',
+    chevron: '<path d="m9.5 6 6 6-6 6"/>'
   };
+  // Fonte proprietária do BB: carregada só quando servida localmente (prints, PDF, vídeo). Não é publicada.
+  if (/^(localhost|127.0.0.1|[::1])$/.test(location.hostname)) {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fonts/fonts.css'; document.head.appendChild(l);
+  }
   const ic = (name, cls) => `<svg class="icon ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name] || ''}</svg>`;
 
   // ---------- Dados simulados ----------
-  const PRODUCT = 'Ourocard Jovem';
+  const PRODUCT = 'Wave';
   const ISSUER = 'Banco do Brasil';
   const LIMITS_BY_INCOME = { ate1: 300, '1a2': 600, '2a4': 1000, mais4: 1500, sem: 300 };
   const INCOME_LABEL = { sem: 'Sem renda no momento', ate1: 'Até R$ 1.000', '1a2': 'De R$ 1.001 a R$ 2.000', '2a4': 'De R$ 2.001 a R$ 4.000', mais4: 'Acima de R$ 4.000' };
@@ -47,7 +51,7 @@
     { id: 'streaming', ic: 'play', name: 'Streaming de vídeo e música', desc: '1 mês grátis e 15% de desconto depois' },
     { id: 'delivery', ic: 'bag', name: 'Delivery de comida', desc: 'R$ 10 de desconto em 2 pedidos por mês' }
   ];
-  const SEARCH_TERMS = ['cartao', 'cartão', 'credito', 'crédito', 'universitario', 'universitário', 'jovem', 'anuidade', 'ourocard', 'limite'];
+  const SEARCH_TERMS = ['cartao', 'cartão', 'credito', 'crédito', 'universitario', 'universitário', 'jovem', 'anuidade', 'ourocard', 'wave', 'limite'];
   const RESTRICTED_CPFS = ['11144477735']; // CPF de teste que simula pendência
   const TEST_PROFILES = {
     A: { nome: 'Lucas Andrade', cpf: '123.456.789-09', nasc: '2003-05-14', cel: '(11) 98765-4321', email: 'lucas.teste@exemplo.com', ocup: 'clt', renda: '2a4', estudante: false, formatura: '' },
@@ -120,8 +124,8 @@
 
   screens.home = () => {
     const has = state.stage === 'approved';
-    return `<header class="top"><div class="brandline"><span class="wordmark">${PRODUCT}</span><span aria-hidden="true">·</span><span>by ${ISSUER}</span></div>
-      <div class="top-row" style="margin-top:14px"><h1>Olá</h1></div><p>${has ? 'Seu cartão está ativo.' : 'Você ainda não é cliente do banco.'}</p></header>
+    return `<header class="top"><div class="brandline"><img class="logo" src="assets/wv.svg" alt="" width="34" height="20"><span class="wordmark">${PRODUCT}</span><span class="endorse">by ${ISSUER}</span></div>
+      <div class="top-row" style="margin-top:14px"><h1>Olá</h1></div><p>${has ? 'Seu cartão está ativo.' : 'Seu primeiro cartão começa aqui.'}</p></header>
     <div class="content">
       <form class="search" role="search" data-form="search">
         <label for="q" style="position:absolute;left:-9999px">Buscar</label>
@@ -130,18 +134,17 @@
       </form>
       ${has ? `<section class="card hero"><span class="tag">Seu cartão</span><p>Limite disponível</p><div class="big">${brl(state.card.limit)}</div>
         <button class="btn primary" data-go="#/cartao">Abrir central do cartão</button></section>`
-      : `<section class="card hero" aria-labelledby="ofh"><span class="tag">Para quem tem de 18 a 29 anos</span>
+      : `<section class="card hero" aria-labelledby="ofh"><span class="tag">Entre nessa onda</span>
         <h2 id="ofh">Seu primeiro cartão de crédito, sem abrir conta</h2>
-        <p>Anuidade zero, limite inicial de até ${brl(1500)} e descontos em apps que você já usa. Resposta na hora.</p>
+        <p>Para quem tem de 18 a 29 anos. Anuidade zero, limite inicial de até ${brl(1500)} e descontos em apps que você já usa. Resposta na hora.</p>
         <button class="btn primary" data-go="#/oferta" data-track="home_offer_click">Ver oferta</button></section>`}
       <div class="shortcuts" aria-label="Atalhos">
-        <button class="shortcut" data-soon><span class="bubble">${ic('pix')}</span>Pix</button>
-        <button class="shortcut" data-soon><span class="bubble">${ic('userplus')}</span>Abrir conta</button>
-        <button class="shortcut" data-go="${has ? '#/cartao' : '#/oferta'}"><span class="bubble">${ic('card')}</span>Cartões</button>
-        <button class="shortcut" data-soon><span class="bubble">${ic('help')}</span>Ajuda</button>
+        <button class="shortcut" data-soon>${ic('pix')}Pix</button>
+        <button class="shortcut" data-soon>${ic('userplus')}Abrir conta</button>
+        <button class="shortcut" data-go="${has ? '#/cartao' : '#/oferta'}">${ic('card')}Cartões</button>
+        <button class="shortcut" data-soon>${ic('help')}Ajuda</button>
       </div>
-      <section class="card" style="display:flex;gap:12px;align-items:flex-start"><span class="st todo" style="width:40px;height:40px;border-radius:14px;display:grid;place-items:center;flex:none">${ic('trend')}</span>
-        <div><h3>Dica</h3><p>Pague a fatura em dia e use o cartão no dia a dia: é isso que faz o seu limite crescer.</p></div></section>
+      <section class="card flat"><div><p class="eyebrow">Dica</p><p style="color:var(--ink)">Fatura em dia e cartão no dia a dia: é isso que faz o seu limite crescer.</p></div></section>
     </div>${tabbar('home')}`;
   };
 
@@ -161,7 +164,7 @@
         <button class="card" style="text-align:left;border:0;cursor:pointer;display:flex;gap:12px;align-items:center;font:inherit" data-go="#/oferta" data-track="search_result_click">
           <span class="perk" style="padding:0;border:0"><span class="ic">${ic('card')}</span></span>
           <span style="flex:1"><h3>${PRODUCT} · anuidade zero</h3><p>Primeiro cartão para quem tem de 18 a 29 anos, sem abrir conta corrente.</p></span>${ic('chevron', 'sm')}</button>`
-      : `<div class="empty" role="status"><span class="bubble">${ic('search', 'lg')}</span><p><b>Nada encontrado para “${esc(q)}”.</b></p><p>Tente “cartão” ou “crédito”.</p></div>`}
+      : `<div class="empty" role="status">${ic('search', 'lg')}<p><b>Nada encontrado para “${esc(q)}”.</b></p><p>Tente “cartão” ou “crédito”.</p></div>`}
     </div>${tabbar('busca')}`;
   };
 
@@ -277,7 +280,7 @@
 
   function vcard(c) {
     return `<div class="vcard" role="img" aria-label="Cartão virtual ${PRODUCT}, final ${c.last4}">
-      <div class="row"><span style="font-weight:700;color:#fff">${PRODUCT}</span><span>virtual</span></div>
+      <div class="row"><span class="brandmark"><img src="assets/wv-white.svg" alt="" width="30" height="18">${PRODUCT}</span><span>virtual</span></div>
       <div><span class="chip" aria-hidden="true" style="display:block;margin-bottom:12px"></span><div class="num">•••• •••• •••• ${c.last4}</div></div>
       <div class="row"><span>${esc(c.holder)}</span><span>${ISSUER}</span></div></div>`;
   }
@@ -300,7 +303,7 @@
 
   screens.cartao = () => {
     if (state.stage !== 'approved') return `${top('Cartão', '', {})}
-      <div class="content"><div class="empty"><span class="bubble">${ic('card', 'lg')}</span><p><b>Você ainda não tem cartão.</b></p><p>Peça o seu em 3 passos, sem abrir conta.</p></div>
+      <div class="content"><div class="empty">${ic('card', 'lg')}<p><b>Você ainda não tem cartão.</b></p><p>Peça o seu em 3 passos, sem abrir conta.</p></div>
       <button class="btn primary" data-go="#/oferta">Ver oferta</button></div>${tabbar('cartao')}`;
     const c = state.card;
     return `${top('Meu cartão', PRODUCT, {})}
@@ -322,7 +325,7 @@
 
   screens.trilha = () => {
     if (state.stage !== 'approved') return `${top('Trilha de evolução', '', {})}
-      <div class="content"><div class="empty"><span class="bubble">${ic('trend', 'lg')}</span><p><b>A trilha aparece quando você tiver o cartão.</b></p><p>Nela você vê o que faz seu limite crescer.</p></div>
+      <div class="content"><div class="empty">${ic('trend', 'lg')}<p><b>A trilha aparece quando você tiver o cartão.</b></p><p>Nela você vê o que faz seu limite crescer.</p></div>
       <button class="btn primary" data-go="#/oferta">Ver oferta</button></div>${tabbar('trilha')}`;
     track('trail_view');
     const c = state.card;
@@ -372,7 +375,7 @@
     app.innerHTML = html;
     app.scrollTop = 0;
     const h1 = $('h1', app);
-    document.title = (h1 ? h1.textContent.trim() + ' · ' : '') + 'Primeiro Cartão';
+    document.title = (h1 ? h1.textContent.trim() + ' · ' : '') + 'Wave';
     app.focus({ preventScroll: true });
     track('view', { screen: r.name + (r.arg ? '/' + r.arg : '') });
     if (test.active) test.onScreen();

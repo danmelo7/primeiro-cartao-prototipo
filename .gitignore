@@ -7,3 +7,6 @@ node_modules/
 .claude/
 *.log
 ~$*
+
+# Fonte proprietária do BB: não publicar
+app/fonts/

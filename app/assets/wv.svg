@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 40" role="img" aria-label="Wave">
+  <defs><linearGradient id="wvg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#465EFF"/><stop offset=".62" stop-color="#465EFF"/><stop offset="1" stop-color="#54DCFC"/></linearGradient></defs>
+  <path d="M4 6 L11 28 Q14 35 17 28 L22 16 Q24 11.5 26 16 L31 28 Q34 35 37 28 L42 10 Q44 4.5 46 10 L51 28 Q54 35 57 28 L64 6" fill="none" stroke="url(#wvg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
