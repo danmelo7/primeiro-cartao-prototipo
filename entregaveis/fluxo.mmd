@@ -1,0 +1,26 @@
+flowchart TD
+  A([Jovem de 18 a 29 anos,<br/>ainda não é cliente]) --> B[Tela inicial do app<br/>para não clientes]
+  A --> S[Busca: cartão, crédito,<br/>universitário]
+  B -->|1 toque: Ver oferta| O
+  S -->|1 toque no resultado| O
+  subgraph F1 [F1 · Oferta numa tela]
+    O[Oferta: anuidade zero, faixa de limite,<br/>sem abrir conta, resposta na hora,<br/>descontos em apps]
+  end
+  O -->|Pedir meu cartão| P1
+  subgraph F2 [F2 · Pedido em 3 telas]
+    P1[Passo 1: seus dados] --> P2[Passo 2: sua renda,<br/>sem comprovante]
+    P2 --> P3[Passo 3: revise, escolha<br/>o limite e aceite]
+    P3 --> AN{Análise}
+    AN -->|aprovado| AP[Cartão virtual na hora]
+    AN -->|recusado| RC[Recusa com motivo,<br/>o que fazer e data<br/>para nova análise]
+    RC -->|Me avise| AV[Aviso agendado]
+  end
+  AP --> C
+  subgraph F3 [F3 · Benefício visível]
+    C[Central do cartão:<br/>limite, fatura e<br/>Descontos em apps] -->|Tenho interesse| I[Interesse registrado]
+  end
+  C --> T
+  subgraph F4 [F4 · Trilha de evolução]
+    T[Trilha: limite atual e o que o faz crescer:<br/>pagar em dia, usar, formatura] --> LM[Pedir limite menor]
+    LM --> T
+  end

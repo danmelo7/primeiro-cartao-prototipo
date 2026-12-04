@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Wireframes baixa fidelidade</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #fff; margin: 0; padding: 24px; color: #333; }
+  h1 { font-size: 20px; margin: 0 0 4px; } p.sub { margin: 0 0 18px; color: #666; font-size: 13px; }
+  .row { display: flex; gap: 22px; flex-wrap: nowrap; }
+  .scr { width: 200px; }
+  .scr h2 { font-size: 13px; margin: 0 0 6px; text-align: center; }
+  .ph { width: 200px; height: 400px; border: 2px solid #333; border-radius: 18px; padding: 10px; display: flex; flex-direction: column; gap: 7px; box-sizing: border-box; }
+  .bar { height: 30px; border: 1.5px solid #555; background: #eee; border-radius: 4px; font-size: 10px; display: flex; align-items: center; padding: 0 6px; }
+  .box { border: 1.5px dashed #777; border-radius: 6px; font-size: 10px; padding: 6px; color: #444; }
+  .btn { height: 26px; border: 2px solid #333; border-radius: 6px; font-size: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .line { height: 7px; background: #ccc; border-radius: 3px; } .line.s { width: 60%; }
+  .grow { flex: 1; } .tabs { height: 24px; border-top: 1.5px solid #555; font-size: 9px; display: flex; justify-content: space-around; align-items: center; }
+  .n { font-size: 10px; color: #a00; margin-top: 6px; line-height: 1.35; }
+</style></head><body>
+<h1>Wireframes de baixa fidelidade · Jornada do Primeiro Cartão</h1>
+<p class="sub">Desenhados a partir do fluxo F1 a F4 (04/12/2026), antes do protótipo navegável. Em vermelho, a decisão de design e sua origem.</p>
+<div class="row">
+  <div class="scr"><h2>1. Início (não cliente)</h2><div class="ph">
+    <div class="bar">Olá! Você ainda não é cliente</div><div class="bar">🔍 Buscar</div>
+    <div class="box" style="height:110px">OFERTA EM DESTAQUE<br><br>Primeiro cartão, sem abrir conta<div class="line" style="margin-top:6px"></div><div class="line s" style="margin-top:4px"></div><div class="btn" style="margin-top:10px">Ver oferta</div></div>
+    <div class="box">Atalhos</div><div class="grow"></div><div class="tabs">Início · Busca · Cartão · Trilha</div></div>
+    <div class="n">Oferta no topo: hoje o portfólio aparece só depois de 7 toques (Fase 2).</div></div>
+  <div class="scr"><h2>2. Oferta (tela única)</h2><div class="ph">
+    <div class="bar">← Ourocard Jovem</div>
+    <div class="box">Anuidade · R$ 0<br>Limite · R$ 300 a 1.500<br>Precisa de conta? · Não<br>Resposta · na hora<br>Cartão virtual · ao aprovar</div>
+    <div class="box" style="height:90px">DESCONTOS EM APPS<br>□ corridas<br>□ streaming<br>□ delivery</div>
+    <div class="box">Para quem: 18 a 29 anos</div><div class="grow"></div><div class="btn">Pedir · 3 passos</div></div>
+    <div class="n">Tudo para decidir numa tela; o benefício aparece já na oferta (H2, 39%).</div></div>
+  <div class="scr"><h2>3. Pedido (1 de 3)</h2><div class="ph">
+    <div class="bar">← Seus dados ▮▯▯</div>
+    <div class="box">Nome</div><div class="box">CPF</div><div class="box">Nascimento</div><div class="box">Celular</div><div class="box">E-mail</div>
+    <div class="grow"></div><div class="btn">Continuar</div></div>
+    <div class="n">3 telas, contra 10 hoje; sem conta corrente e sem comprovante de renda.</div></div>
+  <div class="scr"><h2>4. Resultado</h2><div class="ph">
+    <div class="bar">Aprovado!</div><div class="box" style="height:80px">CARTÃO VIRTUAL<br>•••• 1234</div><div class="box">Limite aprovado</div><div class="btn">Ir para o cartão</div>
+    <div class="bar" style="margin-top:8px">Recusado</div><div class="box">Motivo · o que fazer · nova análise em 30 dias</div><div class="btn">Me avise</div></div>
+    <div class="n">Hoje não há prazo nem orientação em caso de recusa (Fase 2).</div></div>
+  <div class="scr"><h2>5. Central do cartão</h2><div class="ph">
+    <div class="bar">Meu cartão</div><div class="box" style="height:60px">CARTÃO</div><div class="box">Limite · Fatura · Vencimento</div>
+    <div class="box" style="height:100px">DESCONTOS EM APPS<br>□ corridas [Tenho interesse]<br>□ streaming [Tenho interesse]<br>□ delivery [Tenho interesse]</div>
+    <div class="btn">Como aumentar meu limite</div><div class="grow"></div><div class="tabs">Início · Busca · Cartão · Trilha</div></div>
+    <div class="n">O clique mede o interesse antes de fechar parcerias (Fase 2).</div></div>
+  <div class="scr"><h2>6. Trilha de evolução</h2><div class="ph">
+    <div class="bar">Trilha de evolução</div><div class="box">Limite hoje · R$ ▮▮▮<br>▬▬▭▭▭ 0 de 3</div>
+    <div class="box" style="height:95px">O QUE FAZ CRESCER<br>1 Pagar em dia<br>2 Usar o cartão<br>3 Formatura</div>
+    <div class="box">Prefere um limite menor?</div><div class="btn">Pedir limite menor</div><div class="grow"></div><div class="tabs">Início · Busca · Cartão · Trilha</div></div>
+    <div class="n">Critério claro de evolução (Fase 2) e limite menor para quem não quer se endividar (E1).</div></div>
+</div></body></html>

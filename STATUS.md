@@ -10,14 +10,17 @@ Atualizado: 04/12/2026 · Quadro: https://trello.com/b/LNj0XSvu/meu-quadro-do-tr
 - 3 Cronograma (`cronograma.md`) e divisão das tarefas
 - 5 Roteiro do teste (`pesquisa/roteiro-teste-usabilidade.md`)
 - 6 Termo de consentimento (`pesquisa/termo-consentimento.md`)
-- 13 Protótipo v1 (`app/`, local: `node tools/serve.js`)
+- 13 Protótipo v1 (publicado)
+- 12 Fluxo (`entregaveis/fluxo.mmd`, `entregaveis/img/fluxo-f1-f4.png`) e wireframes (`entregaveis/img/wireframes-baixa-fidelidade.png`); 19 prints do v1 em `testes/prints/v1/`
+- 18 Tecnologias (`entregaveis/tecnologias.md`)
+- 25 Problem statement e persona (`entregaveis/secao0-contexto-ajustes.md`)
 
 ## Em andamento
 - ✅ Publicado: https://danmelo7.github.io/primeiro-cartao-prototipo/ (repo: https://github.com/danmelo7/primeiro-cartao-prototipo)
-- 12 Fluxo e wireframes
+- Testes de usabilidade (D e G, 05 e 06/12)
 
 ## Backlog
-14 a 28
+14 a 17, 19 a 24, 26 a 28
 
 ## Decisões registradas
 | Data | Decisão | Base |
@@ -25,7 +28,7 @@ Atualizado: 04/12/2026 · Quadro: https://trello.com/b/LNj0XSvu/meu-quadro-do-tr
 | 04/12 | **Público do MVP: jovens de 18 a 29 anos que NÃO são correntistas do BB** (substitui "correntistas sem cartão") | Decisão do Danilo em 04/12 |
 | 04/12 | F1 deixa de ser "pré-aprovada na home do correntista" e vira oferta na tela inicial do app para não clientes e na busca, com faixa de limite (R$ 300 a 1.500, ilustrativa) e resposta na hora | Consequência do novo público (sem relacionamento, não há pré-aprovação) |
 | 04/12 | F2: pedido **sem abrir conta corrente**, em 3 telas | Dor nº 1 da adesão na Fase 2 ("exige abertura de conta corrente") |
-| 04/12 | Persona única: híbrido de E2 e E3 (nome fictício, a definir no card 25). Agora coerente com o público, porque E2 e E3 não são correntistas | Decisão do Danilo |
+| 04/12 | Persona única: **Camila (Fase 2) atualizada com E2 e E3**. Responde ao pedido da avaliação ("entre as identificadas") e é coerente com o público não correntista | Decisão do Danilo |
 | 04/12 | Nome do produto no protótipo: "Ourocard Jovem" (nome provisório) | A Fase 2 previa que a ampliação de público poderia mudar o nome |
 | 04/12 | Benefícios com categorias genéricas (apps de corrida, streaming, delivery), sem marcas de parceiros | Parcerias não existem; evita sugerir acordo real |
 | 04/12 | Testes moderados por videochamada usando o modo teste embutido (`?teste=1`); Maze e Useberry registrados como alternativas | Grátis, sem conta, gera CSV |
@@ -43,9 +46,9 @@ Atualizado: 04/12/2026 · Quadro: https://trello.com/b/LNj0XSvu/meu-quadro-do-tr
 | Sugestão da avaliadora | Onde respondemos | Status |
 |---|---|---|
 | Conversar com pelo menos 3 jovens | Seção 0: E1, E2 e E3 (02/12) | ✅ |
-| Atualizar o problem statement do Bloco 1 com a descoberta (perda antes do acesso) | Seção 0, card 25 | ⬜ |
-| Destacar a escolha de uma persona única "entre as identificadas" e por quê | Seção 0, card 25 | 🟨 ver risco abaixo |
+| Atualizar o problem statement do Bloco 1 com a descoberta (perda antes do acesso) | Seção 0, card 25 | ✅ rascunho |
+| Destacar a escolha de uma persona única "entre as identificadas" e por quê | Seção 0, card 25 | ✅ Camila + E2/E3 |
 | Anexar o questionário aplicado | Anexos | 🟨 link recebido |
 | Metas de referência no lugar dos "XX%" | 3.3, card 23 | ⬜ |
 
-Risco: a avaliadora pediu a justificativa de uma persona **entre as identificadas** (Mateus ou Camila). Uma persona nova, híbrida de E2 e E3, pode parecer que não respondeu ao pedido. Recomendação: partir da **Camila** (não estudante, sem porta de entrada no BB) e atualizá-la com as evidências de E2 e E3 (não correntistas, descontos em apps, indicação da família). Aguarda decisão do Danilo.
+Resolvido em 04/12: persona única = **Camila, atualizada com E2 e E3** (`entregaveis/secao0-contexto-ajustes.md`).
