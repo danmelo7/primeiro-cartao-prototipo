@@ -13,7 +13,7 @@ Atualizado: 04/12/2026 · Quadro: https://trello.com/b/LNj0XSvu/meu-quadro-do-tr
 - 13 Protótipo v1 (`app/`, local: `node tools/serve.js`)
 
 ## Em andamento
-- Publicação no GitHub Pages: aguarda o login do Danilo no GitHub CLI
+- ✅ Publicado: https://danmelo7.github.io/primeiro-cartao-prototipo/ (repo: https://github.com/danmelo7/primeiro-cartao-prototipo)
 - 12 Fluxo e wireframes
 
 ## Backlog
@@ -35,6 +35,17 @@ Atualizado: 04/12/2026 · Quadro: https://trello.com/b/LNj0XSvu/meu-quadro-do-tr
 | 04/12 | Repositório não publica `insumos/` nem o prompt (contêm nomes reais) | Cuidado com dados das entrevistas |
 
 ## Bloqueios / dependências
-- Login no GitHub CLI (`gh auth login`), a ser feito pelo Danilo.
-- Insumos a receber: questionário da Fase 2 (link do Forms recebido), roteiro das entrevistas e feedback da Fase 2.
+- (resolvido) Login no GitHub feito em 04/12 (conta danmelo7).
+- (resolvido) Roteiro das entrevistas e feedback da Fase 2 recebidos. Questionário: link do Google Forms recebido (anexo a montar).
 - Participantes dos testes de usabilidade (3 a 5), a convidar por D e G.
+
+## Feedback da Fase 2 (nota 90/90) · o que a Fase 3 precisa responder
+| Sugestão da avaliadora | Onde respondemos | Status |
+|---|---|---|
+| Conversar com pelo menos 3 jovens | Seção 0: E1, E2 e E3 (02/12) | ✅ |
+| Atualizar o problem statement do Bloco 1 com a descoberta (perda antes do acesso) | Seção 0, card 25 | ⬜ |
+| Destacar a escolha de uma persona única "entre as identificadas" e por quê | Seção 0, card 25 | 🟨 ver risco abaixo |
+| Anexar o questionário aplicado | Anexos | 🟨 link recebido |
+| Metas de referência no lugar dos "XX%" | 3.3, card 23 | ⬜ |
+
+Risco: a avaliadora pediu a justificativa de uma persona **entre as identificadas** (Mateus ou Camila). Uma persona nova, híbrida de E2 e E3, pode parecer que não respondeu ao pedido. Recomendação: partir da **Camila** (não estudante, sem porta de entrada no BB) e atualizá-la com as evidências de E2 e E3 (não correntistas, descontos em apps, indicação da família). Aguarda decisão do Danilo.

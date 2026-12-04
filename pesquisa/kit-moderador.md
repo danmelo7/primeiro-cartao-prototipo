@@ -1,6 +1,6 @@
 # Kit do moderador (1 página) · 15 a 20 min por pessoa
 
-**Link do teste:** `{URL}?teste=1` (no celular do participante) · **Divisão:** Danilo testa P1 e P2; Gabriel testa P3 e P4 (P5, se houver, fica com quem tiver agenda).
+**Link do teste:** **https://danmelo7.github.io/primeiro-cartao-prototipo/?teste=1** (no celular do participante) · **Divisão:** Danilo testa P1 e P2; Gabriel testa P3 e P4 (P5, se houver, fica com quem tiver agenda).
 
 ## Antes (5 min, sem o participante)
 1. Mande o **termo** (`termo-consentimento.md`) e receba o "aceito".

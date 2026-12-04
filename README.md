@@ -1,6 +1,9 @@
 # Primeiro Cartão · Protótipo acadêmico
 
 Tech Challenge Fase 3 · FIAP POSTECH · Digital Product Management · Grupo 33.
+
+**Acesse:** https://danmelo7.github.io/primeiro-cartao-prototipo/ (modo teste: https://danmelo7.github.io/primeiro-cartao-prototipo/?teste=1)
+
 Tema: **Ourocard e a Geração Z (Jornada do Primeiro Cartão)**.
 
 > **Protótipo acadêmico.** Não é um app oficial de nenhum banco. Não coleta dados reais: tudo fica no `localStorage` do navegador. Valores, limites e benefícios são ilustrativos.

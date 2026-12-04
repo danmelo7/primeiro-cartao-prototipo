@@ -42,4 +42,4 @@ Legenda de status: ⬜ não iniciado · 🟨 em andamento · ✅ pronto · 🟥 
 
 Questionário · roteiro das entrevistas · roteiro do teste de usabilidade · termo de consentimento · casos de teste · esta tabela.
 
-> Observação: o questionário e o roteiro das entrevistas **não estão** na pasta `insumos`. Precisarei deles para os anexos.
+> Roteiro das entrevistas: `insumos/Roteiro de entrevista Ourocard Geração Z.pdf`. Questionário: Google Forms (link recebido em 04/12).
