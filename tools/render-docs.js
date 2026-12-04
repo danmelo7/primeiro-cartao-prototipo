@@ -17,7 +17,7 @@ const BASE = `http://localhost:${PORT}/`;
 (async () => {
   const srv = spawn(process.execPath, [path.join(__dirname, 'serve.js'), String(PORT)], { stdio: 'ignore' });
   await new Promise((r) => setTimeout(r, 800));
-  const browser = await chromium.launch({ channel: 'msedge' });
+  const browser = await require('./browser')();
   try {
     // 1) Fluxo Mermaid
     const p = await browser.newPage({ viewport: { width: 1200, height: 1400 }, deviceScaleFactor: 2 });

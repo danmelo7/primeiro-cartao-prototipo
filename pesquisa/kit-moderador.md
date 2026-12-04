@@ -13,16 +13,16 @@
 Pergunte o perfil: idade, se estuda ou trabalha, se tem conta no BB e qual é o cartão principal (anote na ficha).
 
 ## Tarefas (10 min) · para cada uma, T1 a T5
-1. Confira se a barra mostra a tarefa certa (ela avança sozinha) e toque em **Iniciar tarefa**. O enunciado aparece na faixa amarela: **leia em voz alta**.
+1. Confira se a barra mostra a tarefa certa (ela avança sozinha) e toque em **Iniciar tarefa**. O enunciado aparece na faixa azul-clara: **leia em voz alta**.
 2. Fique em silêncio. Se ele travar por mais de 1 min ou pedir ajuda, diga "o que você faria se estivesse sozinho?". Se continuar travado, ele toca em **Desisti**.
 3. Quando ele disser que terminou, ele toca em **Terminei** e dá a **nota de 1 a 7**. No campo de comentário, anote a observação principal.
 4. Faça a pergunta pós-tarefa do roteiro e anote a resposta na ficha.
-- **T3:** dite os dados do perfil B, que aparecem entre colchetes na faixa amarela.
+- **T3:** dite os dados do perfil B, que aparecem entre colchetes na faixa azul-clara.
 
 ## Fechamento (4 min)
 1. Toque em **SUS**. O participante responde os 10 itens, e você toca em Salvar.
 2. Faça as 3 perguntas finais do roteiro (NPS, o que faria trocar de cartão, o que faria desistir).
-3. Toque em **Exportar CSV** (ou **Copiar**) e me mande o arquivo ou o texto. Peça ao participante que envie se o teste foi no celular dele.
+3. Toque em **Exportar CSV** (ou **Copiar**) e envie o arquivo ou o texto ao Danilo. Peça ao participante que envie se o teste foi no celular dele.
 
 ## Regras
 - **Não ajude e não explique** o app durante as tarefas.
@@ -31,7 +31,7 @@ Pergunte o perfil: idade, se estuda ou trabalha, se tem conta no BB e qual é o 
 - Se der problema técnico, anote, recarregue a página e repita a tarefa.
 
 ## Depois
-Cole aqui no chat (ou salve em `pesquisa/brutos/`) o CSV e a ficha de cada participante. Eu consolido e construo o v2.
+Envie ao Danilo, no mesmo dia, o CSV e a ficha de cada participante (o app já dá o nome ao arquivo, ex.: `teste-usabilidade-P3-2026-12-06.csv`; a ficha vai como `ficha-P3.docx` ou foto legível). O Danilo guarda tudo em `pesquisa/brutos/`, que não vai para o repositório público, consolida e constrói o v2. Apague os arquivos do seu celular ou computador depois do envio.
 
 ## Alternativas de mercado (só se precisarem de teste sem moderador)
 - **Maze** ou **Useberry**: aceitam URL de site e geram relatórios prontos, mas pedem conta e alguns recursos são pagos.

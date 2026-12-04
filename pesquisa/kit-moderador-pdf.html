@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Kit do moderador · Teste de usabilidade · Wave</title>
+<style>
+  @font-face { font-family: "BB Textos"; src: url("../app/fonts/BancoDoBrasilTextos-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "BB Textos"; src: url("../app/fonts/BancoDoBrasilTextos-Medium.ttf"); font-weight: 500 600; }
+  @font-face { font-family: "BB Textos"; src: url("../app/fonts/BancoDoBrasilTextos-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "BB Titulos"; src: url("../app/fonts/BancoDoBrasilTitulos-Bold.ttf"); font-weight: 700; }
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --brand:#465EFF; --deep:#3333BD; --ink:#1E2163; --text:#22242C; --muted:#5E6371; --soft:#F1F3FE; --soft2:#DCE1FF; --sky:#54DCFC; --skysoft:#DDF6FD; --lilac:#ECEAFF; --mint:#DDFBF6; --rose:#FFF0F4; }
+  * { box-sizing: border-box; }
+  body { font-family: "BB Textos", "Segoe UI", Arial, sans-serif; color: var(--text); font-size: 10.5pt; line-height: 1.45; margin: 0; }
+  h1, h2, h3 { font-family: "BB Titulos", "Segoe UI", Arial, sans-serif; color: var(--ink); letter-spacing: -.2px; }
+  h1 { font-size: 24pt; margin: 0 0 4px; color: #fff; letter-spacing: -.6px; }
+  h2 { font-size: 14pt; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--soft2); }
+  h3 { font-size: 11pt; margin: 12px 0 4px; }
+  p { margin: 4px 0; }
+  ul, ol { margin: 4px 0; padding-left: 18px; }
+  li { margin: 2px 0; }
+  a { color: var(--deep); }
+  .cover { background: linear-gradient(150deg, var(--brand), var(--deep)); color: #fff; border-radius: 14px; padding: 18px 22px; position: relative; overflow: hidden; }
+  .cover::after { content:""; position:absolute; right:-60px; top:-90px; width:230px; height:230px; border-radius:50%; border:1.5px solid rgba(84,220,252,.7); }
+  .cover .sub { color: #E4E8FF; font-size: 11pt; }
+  .cover .meta { margin-top: 10px; font-size: 9.5pt; color: #D5DBFF; }
+  .logo { display:flex; align-items:center; gap:8px; margin-bottom: 10px; font-family:"BB Titulos"; font-weight:700; font-size:14pt; }
+  .logo i { color: var(--sky); font-style: normal; }
+  .box { background: var(--soft); border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+  .box.sky { background: var(--skysoft); } .box.lilac { background: var(--lilac); } .box.mint { background: var(--mint); } .box.rose { background: var(--rose); }
+  .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0 4px; }
+  .flow div { background: var(--soft); border-radius: 10px; padding: 8px 7px; font-size: 8.6pt; line-height: 1.3; position: relative; }
+  .flow b { display:block; color: var(--deep); font-size: 9pt; margin-bottom: 2px; }
+  .flow .n { display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; background: var(--brand); color:#fff; font-size:8pt; font-weight:700; margin-bottom:4px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 9.2pt; }
+  th { background: var(--ink); color: #fff; text-align: left; padding: 6px 7px; font-weight: 600; }
+  td { border-bottom: 1px solid #E3E6F0; padding: 6px 7px; vertical-align: top; }
+  tr:nth-child(even) td { background: #FAFBFF; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .quote { border-left: 3px solid var(--brand); padding: 6px 10px; background: var(--soft); border-radius: 0 8px 8px 0; font-style: italic; }
+  .tag { display:inline-block; font-size: 8.5pt; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--soft2); color: var(--deep); }
+  .page { page-break-before: always; }
+  h2, h3 { break-after: avoid; }
+  table, .box, .flow, .two, .quote, tr { break-inside: avoid; }
+  .ficha td { height: 34px; }
+  .ficha td:first-child { width: 33%; font-weight: 600; color: var(--ink); background: var(--soft); }
+  .small { font-size: 8.8pt; color: var(--muted); }
+  .chk li { list-style: none; margin-left: -16px; }
+  .chk li::before { content: "☐  "; color: var(--deep); }
+  code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 9pt; background: var(--soft); padding: 0 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="logo"><svg width="40" height="24" viewBox="0 0 68 40"><path d="M4 6 L11 28 Q14 35 17 28 L22 16 Q24 11.5 26 16 L31 28 Q34 35 37 28 L42 10 Q44 4.5 46 10 L51 28 Q54 35 57 28 L64 6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>wave<i>.</i></div>
+  <h1>Kit do moderador</h1>
+  <div class="sub">Teste de usabilidade do protótipo v1 · 15 a 20 min por pessoa</div>
+  <div class="meta">FIAP POSTECH · Digital Product Management · Grupo 33 · Danilo de Melo Farias e Gabriel Ávila · Tech Challenge Fase 3 · testes em 05 e 06/12/2026</div>
+</div>
+
+<div class="box sky" style="margin-top:12px">
+  <b>Link do teste (abrir no celular do participante):</b> <a href="https://danmelo7.github.io/primeiro-cartao-prototipo/?teste=1">danmelo7.github.io/primeiro-cartao-prototipo/?teste=1</a><br>
+  <b>Divisão:</b> Danilo testa <b>P1 e P2</b> · Gabriel testa <b>P3 e P4</b> · P5, se houver, fica com quem tiver agenda.<br>
+  <b>Quem participa:</b> 18 a 29 anos, de preferência sem conta no BB. Cada pessoa recebe um <b>código</b> (P1, P2…). Nenhum nome real vai para os resultados.
+</div>
+
+<h2>O processo em 6 passos</h2>
+<div class="flow">
+  <div><span class="n">1</span><b>Convite e termo</b>Enviar o termo (no fim do kit) e receber o "aceito".</div>
+  <div><span class="n">2</span><b>Chamada</b>Videochamada com a tela do celular compartilhada. Gravar, se autorizado.</div>
+  <div><span class="n">3</span><b>Abertura</b>Ler o texto de abertura e anotar o perfil na ficha.</div>
+  <div><span class="n">4</span><b>Tarefas T1 a T5</b>Iniciar → participante executa → Terminei → nota de 1 a 7.</div>
+  <div><span class="n">5</span><b>Fechamento</b>SUS (10 itens) e 3 perguntas finais.</div>
+  <div><span class="n">6</span><b>Guardar e enviar</b>Exportar CSV e enviar ao Danilo, com a ficha.</div>
+</div>
+<p class="small">O app mede sozinho o tempo, os toques, as telas e se o objetivo foi atingido. O moderador cuida da conversa e das anotações qualitativas.</p>
+
+<h2>1 · Antes (5 min, sem o participante)</h2>
+<ol>
+  <li>Envie o <b>termo de consentimento</b> (texto pronto no fim do kit) por WhatsApp ou e-mail e receba o "aceito". Se o "aceito" for dito na chamada, ele precisa ficar gravado.</li>
+  <li>Abra a chamada (Meet, Teams ou vídeo do WhatsApp) e peça que o participante <b>compartilhe a tela do celular</b>. Se ele autorizou a gravação, grave a chamada. Outra opção é o gravador de tela do próprio celular: no iPhone, Central de Controle → Gravar Tela; no Android, Configurações rápidas → Gravador de tela.</li>
+  <li>Peça que ele abra o link. No topo aparece a <b>barra escura do modo teste</b>: ele digita o código que você informar (ex.: <b>P3</b>) no campo "Participante".</li>
+</ol>
+
+<h2>2 · Abertura (1 min) · ler em voz alta</h2>
+<div class="quote">"Obrigado! Estamos testando o app, não você: não existe resposta errada. Pense em voz alta, falando o que procura e o que espera que aconteça. Eu não vou poder ajudar durante as tarefas, mas no fim respondo tudo."</div>
+<p>Pergunte e anote na ficha: <b>idade</b> · se <b>estuda</b> ou <b>trabalha</b> · se tem <b>conta no BB</b> · qual é o <b>cartão principal</b> (banco).</p>
+
+<h2>3 · Tarefas (10 min) · repetir para T1 a T5</h2>
+<ol>
+  <li>Confira se a barra mostra a tarefa certa (ela avança sozinha) e peça que ele toque em <b>Iniciar tarefa</b>. O enunciado aparece na <b>faixa azul-clara</b>: <b>leia em voz alta</b>.</li>
+  <li><b>Fique em silêncio.</b> Se ele travar por mais de 1 min ou pedir ajuda, pergunte: "o que você faria se estivesse sozinho?". Se continuar travado, ele toca em <b>Desisti</b>.</li>
+  <li>Quando ele disser que terminou, ele toca em <b>Terminei</b> e dá a <b>nota de 1 a 7</b> (SEQ). No campo de comentário, registre a observação principal e toque em <b>Salvar</b>.</li>
+  <li>Faça a <b>pergunta pós-tarefa</b> (tabela abaixo) e anote a resposta na ficha.</li>
+</ol>
+<div class="box lilac"><b>Ao iniciar, cada tarefa já prepara o app.</b> T1 a T3 começam como "não cliente". T4 e T5 começam com o cartão aprovado. Não é preciso limpar nada entre as tarefas.</div>
+
+<h2>Tarefas, critérios e perguntas</h2>
+<table>
+  <tr><th style="width:6%">#</th><th style="width:30%">Enunciado (aparece na faixa)</th><th style="width:24%">Sucesso (o app registra)</th><th style="width:8%">Tempo-alvo</th><th>Pergunta pós-tarefa</th></tr>
+  <tr><td><b>T1</b><br><span class="tag">F1 Oferta</span></td><td>Você quer um cartão de crédito sem anuidade. Encontre a oferta no app e descubra qual limite e quais benefícios ele oferece.</td><td>Abriu a oferta, e o participante diz em voz alta o limite e 1 benefício</td><td>30 s</td><td>O que você entendeu da oferta? Faltou alguma informação para decidir?</td></tr>
+  <tr><td><b>T2</b><br><span class="tag">F2 Pedido</span></td><td>Peça o cartão até conseguir usar o cartão virtual. Use o botão "Preencher com dados de teste".</td><td>Chegou à tela "Cartão aprovado"</td><td>90 s</td><td>O pedido foi mais rápido ou mais lento do que você esperava? Algum passo te deixou em dúvida?</td></tr>
+  <tr><td><b>T3</b><br><span class="tag">F2 Recusa</span></td><td>Imagine que seu pedido foi recusado. Faça o pedido com os dados que o moderador vai ditar e descubra o que fazer depois da recusa.</td><td>Chegou à tela de recusa, e o participante explica o que faria em seguida</td><td>120 s</td><td>Ficou claro por que não aprovou e o que fazer agora? Como você se sentiu?</td></tr>
+  <tr><td><b>T4</b><br><span class="tag">F3 Benefício</span></td><td>Você já tem o cartão. Descubra quais descontos em apps ele oferece e mostre interesse no que você mais usaria.</td><td>Tocou em "Tenho interesse" em algum desconto</td><td>30 s</td><td>Esses descontos fariam você usar este cartão como principal? Qual faltou?</td></tr>
+  <tr><td><b>T5</b><br><span class="tag">F4 Trilha</span></td><td>Descubra o que faz o seu limite crescer. Depois, peça para baixar seu limite para R$ 500.</td><td>Confirmou o novo limite</td><td>60 s</td><td>Você pediria um limite menor na vida real? Os critérios para crescer ficaram claros?</td></tr>
+</table>
+
+<div class="two">
+  <div class="box"><h3 style="margin-top:0">Dados de teste (fictícios)</h3>
+    <p><b>T2 · Perfil A (aprovado):</b> o participante só toca em "Preencher com dados de teste".</p>
+    <p><b>T3 · Perfil B (recusado), dite:</b> Bia Santos · CPF 111.444.777-35 · nascimento 02/09/2004 · (21) 99876-5432 · bia.teste@exemplo.com. Esses dados também aparecem entre colchetes na faixa.</p>
+    <p class="small">Nunca use dados reais do participante.</p></div>
+  <div class="box mint"><h3 style="margin-top:0">O que observar</h3>
+    <ul><li>Onde ele <b>hesita</b>, volta ou erra o caminho.</li><li>O que ele <b>espera</b> encontrar e não encontra.</li><li>Palavras que ele <b>não entende</b>.</li><li>Reações a anuidade, limite, recusa e descontos.</li></ul></div>
+</div>
+
+<h2>4 · Fechamento (4 min)</h2>
+<ol>
+  <li>Peça que ele toque em <b>SUS</b> e responda os 10 itens (1 = discordo totalmente, 5 = concordo totalmente). Depois, <b>Salvar</b>: aparece a nota de 0 a 100.</li>
+  <li>Faça as 3 perguntas finais e anote na ficha:
+    <ol type="a"><li>De 0 a 10, quanto você recomendaria este cartão a um amigo? Por quê?</li><li>O que faria você <b>trocar</b> o seu cartão principal por este?</li><li>Se você fosse pedir este cartão hoje, o que te faria <b>desistir</b> no meio?</li></ol></li>
+  <li>Peça que ele toque em <b>Exportar CSV</b> e te envie o arquivo. Se o download não funcionar no celular, ele toca em <b>Copiar</b> e cola o texto no WhatsApp.</li>
+  <li>Agradeça e encerre a gravação.</li>
+</ol>
+
+<h2>Regras de ouro</h2>
+<div class="two">
+  <ul>
+    <li><b>Não ajude e não explique</b> o app durante as tarefas.</li>
+    <li>Anote o que ele <b>faz</b>, não só o que diz.</li>
+    <li>Registre falas como <b>paráfrase</b>, salvo se a fala estiver gravada.</li>
+  </ul>
+  <ul>
+    <li><b>Nunca</b> escreva o nome real na ficha nem no CSV: use só o código.</li>
+    <li>Se der problema técnico, anote, recarregue a página e repita a tarefa.</li>
+    <li>Se ele quiser parar, pare. Isso está garantido no termo.</li>
+  </ul>
+</div>
+
+<h2>5 · Como as informações são guardadas</h2>
+<table>
+  <tr><th style="width:22%">O quê</th><th style="width:38%">Onde fica</th><th>O que fazer</th></tr>
+  <tr><td><b>Métricas automáticas</b> (tempo, toques, telas, sucesso, SEQ, SUS, caminho)</td><td>No navegador do celular do participante, até ele exportar. Nada é enviado a servidor.</td><td>Exportar CSV no fim. O nome do arquivo já sai certo, ex.: <code>teste-usabilidade-P3-2026-12-06.csv</code></td></tr>
+  <tr><td><b>Ficha de observação</b> (perfil, notas por tarefa, respostas finais, problemas)</td><td>Com o moderador: Word, papel ou bloco de notas</td><td>Preencher durante e logo após o teste. Enviar como <code>ficha-P3</code> (arquivo ou foto legível).</td></tr>
+  <tr><td><b>Gravação</b> (só se autorizada)</td><td>Com o moderador</td><td>Enviar o link ao Danilo. Os trechos para o vídeo do trabalho mostram só a tela e o áudio, sem rosto nem nome.</td></tr>
+  <tr><td><b>Consolidação</b></td><td>Danilo guarda tudo em <code>pesquisa/brutos/</code>, pasta que <b>não</b> vai para o repositório público</td><td>Envie <b>no mesmo dia</b>. Depois do envio, apague os arquivos do seu aparelho.</td></tr>
+  <tr><td><b>Prazo de retenção</b></td><td>LGPD, conforme o termo</td><td>Tudo é apagado até 31/12/2026.</td></tr>
+</table>
+
+<h3>O CSV tem uma linha por tarefa e uma linha para o SUS</h3>
+<p class="small">Colunas: tipo · participante · versao · tarefa · funcionalidade · sucesso_objetivo · declarou (terminou/desistiu) · tempo_ate_objetivo_s · toques_ate_objetivo · telas_ate_objetivo · tempo_total_s · toques_total · telas_total · tempo_alvo_s · seq · sus · respostas · comentario · caminho · data</p>
+<div class="box rose"><b>Atenção:</b> o botão "Desisti" registra <i>desistiu</i>. Se o objetivo não foi atingido, os campos "até objetivo" ficam vazios. É assim mesmo: não corrija à mão. Nunca invente nem complete resultados.</div>
+
+<h2>Checklist do dia</h2>
+<div class="two">
+  <ul class="chk"><li>Termo enviado e "aceito" recebido</li><li>Código do participante definido (P3, P4…)</li><li>Gravação autorizada? (sim/não)</li><li>Ficha aberta e perfil anotado</li></ul>
+  <ul class="chk"><li>T1 · T2 · T3 · T4 · T5 com nota</li><li>SUS salvo</li><li>3 perguntas finais anotadas</li><li>CSV e ficha enviados ao Danilo; arquivos apagados do aparelho</li></ul>
+</div>
+
+<h2>Termo de consentimento · texto para enviar</h2>
+<div class="box" style="font-size:9.4pt">
+<p><b>Teste de usabilidade de protótipo · Pós-graduação FIAP (Digital Product Management)</b></p>
+<p>Olá! Somos alunos da pós-graduação da FIAP e estamos testando o <b>protótipo</b> de um app de cartão de crédito para jovens. É um trabalho <b>acadêmico</b>: o app não é real, não pede seus dados verdadeiros e não faz nenhuma operação financeira.</p>
+<p><b>O que vamos fazer:</b> você vai realizar 5 tarefas curtas no protótipo, falando em voz alta o que pensa, e responder a algumas perguntas. Leva de 15 a 20 minutos.</p>
+<p><b>Seus dados (LGPD, Lei nº 13.709/2018):</b> só participam maiores de 18 anos. Você será identificado apenas por um código (ex.: P1), e seu nome não aparece em nenhum material. Coletamos idade, se estuda ou trabalha, se tem conta no BB, qual é o seu cartão principal, o que você fizer no protótipo (tempo, toques e telas) e suas respostas. Não use dados reais no protótipo: usaremos dados de teste fictícios. Os dados servem só para este trabalho acadêmico e são apagados ao fim da disciplina (até 31/12/2026). Você pode desistir a qualquer momento, sem precisar explicar, e pedir que seus dados sejam apagados.</p>
+<p><b>Gravação (opcional):</b> podemos gravar a tela do protótipo e o áudio para mostrar trechos no vídeo de apresentação do trabalho, que fica no YouTube como "não listado". Seu rosto e seu nome não aparecem.</p>
+<p>Responda: 1. Tenho 18 anos ou mais e aceito participar: ( ) sim ( ) não · 2. Autorizo a gravação da tela e do áudio para uso acadêmico: ( ) sim ( ) não</p>
+<p class="small">Contato: Danilo de Melo Farias e Gabriel Ávila (FIAP POSTECH, Grupo 33).</p>
+</div>
+
+<div class="page"></div>
+<h2>Ficha de observação · uma por participante</h2>
+<table class="ficha">
+  <tr><td>Código · data · moderador</td><td>P__ · __/12/2026 · Danilo / Gabriel</td></tr>
+  <tr><td>Perfil</td><td>idade ___ · estuda? ___ · trabalha? ___ · conta no BB? sim / não · cartão principal: ________</td></tr>
+  <tr><td>Gravação autorizada?</td><td>sim / não</td></tr>
+  <tr><td>T1 · Oferta<br><span class="small">o que fez, onde travou, frase marcante (paráfrase)</span></td><td style="height:62px"></td></tr>
+  <tr><td>T2 · Pedido</td><td style="height:62px"></td></tr>
+  <tr><td>T3 · Recusa</td><td style="height:62px"></td></tr>
+  <tr><td>T4 · Benefício</td><td style="height:62px"></td></tr>
+  <tr><td>T5 · Trilha</td><td style="height:62px"></td></tr>
+  <tr><td>Respostas finais<br><span class="small">recomendação 0 a 10 · trocaria por quê · desistiria por quê</span></td><td style="height:70px"></td></tr>
+  <tr><td>Problemas observados<br><span class="small">descrição · tarefa · severidade 1 a 4</span></td><td style="height:90px"></td></tr>
+</table>
+<p class="small"><b>Severidade:</b> 4 Crítico (impede concluir) · 3 Alto (conclui com muita dificuldade ou erro relevante) · 2 Médio (hesita ou faz um caminho mais longo, mas conclui) · 1 Baixo (comentário estético ou de texto).</p>
+<p class="small">Protótipo acadêmico · não é um app oficial do banco · valores ilustrativos.</p>
+</body>
+</html>

@@ -10,3 +10,7 @@ node_modules/
 
 # Fonte proprietária do BB: não publicar
 app/fonts/
+tools/video/out/
+# Kit em PDF (embute a fonte BB) e vídeo (59 MB): compartilhar fora do repositório
+pesquisa/*.pdf
+pesquisa/*.mp4
