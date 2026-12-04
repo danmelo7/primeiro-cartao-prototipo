@@ -1,0 +1,9 @@
+# Dados sensíveis e insumos (nomes reais de entrevistados): nunca publicar
+insumos/
+Prompt Claude Code*.md
+pesquisa/brutos/
+# Ferramentas locais
+node_modules/
+.claude/
+*.log
+~$*
