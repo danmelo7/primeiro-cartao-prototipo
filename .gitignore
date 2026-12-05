@@ -14,3 +14,6 @@ tools/video/out/
 # Kit em PDF (embute a fonte BB) e vídeo (59 MB): compartilhar fora do repositório
 pesquisa/*.pdf
 pesquisa/*.mp4
+
+# Relatorio (prints com fonte BB e referencias a material interno): so local
+entregaveis/relatorio/

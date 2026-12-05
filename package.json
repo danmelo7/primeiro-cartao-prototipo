@@ -6,6 +6,7 @@
     "serve": "node tools/serve.js 5173"
   },
   "devDependencies": {
+    "docx": "^9.16.2",
     "mermaid": "^11.4.1",
     "playwright": "^1.49.1"
   }

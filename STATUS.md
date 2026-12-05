@@ -20,6 +20,7 @@ Atualizado: 04/12/2026 · Quadro: https://trello.com/b/LNj0XSvu/meu-quadro-do-tr
 ## Em andamento
 - ✅ Publicado: https://danmelo7.github.io/primeiro-cartao-prototipo/ (repo: https://github.com/danmelo7/primeiro-cartao-prototipo)
 - Testes de usabilidade (D e G, 05 e 06/12)
+- 26 Relatório (Entregável 1): esqueleto em `entregaveis/relatorio/TC-Fase3-Grupo33-Relatorio.docx` (04/12), gerado por `tools/relatorio/gerar-relatorio.js`. Conteúdo pronto nas seções 0, 1.1, 2.1, 2.2 e 3.3 (parcial); pendências em caixas amarelas e itens a confirmar em caixas azuis
 
 ## Backlog
 14 a 16, 19 a 24, 26 a 28
