@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  const VERSION = 'v1.4';  // v1.3 + atalhos "em breve" e confete na aprovação
+  const VERSION = 'v1.4.1';  // v1.3 + atalhos "em breve" e confete na aprovação
   const KEY_STATE = 'pc_state';
   const KEY_EVENTS = 'pc_events';
   const KEY_TEST = 'pc_test_results';
