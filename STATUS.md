@@ -19,7 +19,7 @@ Atualizado: 04/12/2026 · Quadro: https://trello.com/b/LNj0XSvu/meu-quadro-do-tr
 
 ## Em andamento
 - ✅ Publicado: https://danmelo7.github.io/primeiro-cartao-prototipo/ (repo: https://github.com/danmelo7/primeiro-cartao-prototipo)
-- Testes de usabilidade (D e G, 05 e 06/12). **App v1.3 (05/12):** teste autoaplicado pelo link com código (`?teste=1&p=P1`), 4 tarefas (T1 oferta+pedido, T2 recusa da Bia preenchida pelo botão, T3 descontos, T4 trilha), faixa de teste de alto contraste, questionário final com perfil, envio por WhatsApp, barra de rolagem arrastável e visual com ondas. Convite e dúvidas: `pesquisa/roteiro-participante.md`. Kit do teste em PDF (4 páginas) e vídeo de simulação refeitos para o fluxo v1.3 em 05/12. Código TESTE para ensaios
+- Testes de usabilidade (D e G, 05 e 06/12). **App v1.4 (05/12):** atalhos fora do escopo (Pix, Abrir conta, Ajuda) sombreados com etiqueta "Em breve" e confete na aprovação do cartão. **App v1.3 (05/12):** teste autoaplicado pelo link com código (`?teste=1&p=P1`), 4 tarefas (T1 oferta+pedido, T2 recusa da Bia preenchida pelo botão, T3 descontos, T4 trilha), faixa de teste de alto contraste, questionário final com perfil, envio por WhatsApp, barra de rolagem arrastável e visual com ondas. Convite e dúvidas: `pesquisa/roteiro-participante.md`. Kit do teste em PDF (4 páginas) e vídeo de simulação refeitos para o fluxo v1.3 em 05/12. Código TESTE para ensaios
 - 26 Relatório (Entregável 1): esqueleto em `entregaveis/relatorio/TC-Fase3-Grupo33-Relatorio.docx` (04/12), gerado por `tools/relatorio/gerar-relatorio.js`. Conteúdo pronto nas seções 0, 1.1, 2.1, 2.2 e 3.3 (parcial); pendências em caixas amarelas e itens a confirmar em caixas azuis
 
 ## Backlog

@@ -318,3 +318,15 @@ textarea { width: 100%; min-height: 70px; border: 1.5px solid var(--line); borde
 /* No modo teste, o botão de dados de teste ganha o amarelo da faixa: liga a dica da tarefa ao botão */
 body.has-testbar [data-fill] { background: #FCFC30 !important; color: #0B0E3F; border: 0; font-weight: 800; box-shadow: 0 4px 12px rgba(11,14,63,.18); }
 .scale.yn { grid-template-columns: repeat(2, 1fr); }
+
+/* ===== v1.4: atalhos ainda não disponíveis e comemoração na aprovação ===== */
+.shortcut.soon { position: relative; background: #ECEEF5; box-shadow: none; color: #8A8FA0; cursor: default; }
+.shortcut.soon:hover { background: #ECEEF5; }
+.shortcuts .shortcut.soon .icon { background: #DFE2EC; color: #9AA0B2; }
+.soon-tag { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .2px;
+  background: var(--brand-ink); color: #fff; padding: 2px 7px; border-radius: 999px; line-height: 1.4; }
+.shortcuts { padding-top: 6px; }
+.confetti { position: absolute; inset: 0; pointer-events: none; z-index: 60; }
+@keyframes pop-in { 0% { transform: scale(.85) translateY(14px); opacity: 0; } 60% { transform: scale(1.03); opacity: 1; } 100% { transform: none; } }
+.celebrate .vcard { animation: pop-in .7s cubic-bezier(.2,.9,.3,1.2) both; }
+@media (prefers-reduced-motion: reduce) { .celebrate .vcard { animation: none; } }

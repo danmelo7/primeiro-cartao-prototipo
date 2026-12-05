@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  const VERSION = 'v1.3';  // visual 1.3 · modo teste autoaplicado
+  const VERSION = 'v1.4';  // v1.3 + atalhos "em breve" e confete na aprovação
   const KEY_STATE = 'pc_state';
   const KEY_EVENTS = 'pc_events';
   const KEY_TEST = 'pc_test_results';
@@ -139,10 +139,10 @@
         <p>Para quem tem de 18 a 29 anos. Anuidade zero, limite inicial de até ${brl(1500)} e descontos em apps que você já usa. Resposta na hora.</p>
         <button class="btn primary" data-go="#/oferta" data-track="home_offer_click">Ver oferta</button></section>`}
       <div class="shortcuts" aria-label="Atalhos">
-        <button class="shortcut" data-soon>${ic('pix')}Pix</button>
-        <button class="shortcut" data-soon>${ic('userplus')}Abrir conta</button>
+        <button class="shortcut soon" data-soon aria-label="Pix, em breve">${ic('pix')}Pix<em class="soon-tag" aria-hidden="true">Em breve</em></button>
+        <button class="shortcut soon" data-soon aria-label="Abrir conta, em breve">${ic('userplus')}Abrir conta<em class="soon-tag" aria-hidden="true">Em breve</em></button>
         <button class="shortcut" data-go="${has ? '#/cartao' : '#/oferta'}">${ic('card')}Cartões</button>
-        <button class="shortcut" data-soon>${ic('help')}Ajuda</button>
+        <button class="shortcut soon" data-soon aria-label="Ajuda, em breve">${ic('help')}Ajuda<em class="soon-tag" aria-hidden="true">Em breve</em></button>
       </div>
       <section class="card flat"><div><p class="eyebrow">Dica</p><p style="color:var(--ink)">Fatura em dia e cartão no dia a dia: é isso que faz o seu limite crescer.</p></div></section>
     </div>${tabbar('home')}`;
@@ -267,8 +267,8 @@
   screens.aprovado = () => {
     const c = state.card;
     if (!c) return screens.home();
-    return `${top('Cartão aprovado', 'Seu cartão virtual já está liberado.', {})}
-    <div class="content">
+    return `${top('Cartão aprovado!', 'Parabéns, seu Wave chegou. O cartão virtual já está liberado.', {})}
+    <div class="content celebrate">
       ${vcard(c)}
       <div class="notice ok">${ic('bolt', 'sm')}<span><b>Pronto para usar agora</b> em compras online e em apps. O cartão físico chega em até 10 dias úteis.</span></div>
       <section class="card"><div class="kv"><span>Limite aprovado</span><b>${brl(c.limit)}</b></div>
@@ -382,6 +382,39 @@
     if (r.name === 'analise') runAnalysis();
   }
 
+  // Confete nas cores da paleta, disparado só no momento da aprovação. Respeita "reduzir movimento".
+  function celebrate() {
+    const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); // sem movimento: confete parado que só esmaece
+    const phone = $('#phone'); const r = phone.getBoundingClientRect();
+    const W = r.width, H = r.height, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const c = document.createElement('canvas'); c.className = 'confetti'; c.setAttribute('aria-hidden', 'true');
+    c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px';
+    phone.appendChild(c);
+    const g = c.getContext('2d'); g.scale(dpr, dpr);
+    const colors = ['#465EFF', '#3333BD', '#54DCFC', '#FCFC30', '#826DF0', '#00EBD0', '#FF6E91', '#FFFFFF'];
+    const parts = Array.from({ length: 160 }, (_, i) => {
+      const left = i % 2 === 0;
+      return { x: left ? W * 0.08 : W * 0.92, y: H * 0.92, vx: (left ? 1 : -1) * (1.5 + Math.random() * 5.5), vy: -(9 + Math.random() * 9),
+        s: 5 + Math.random() * 6, rot: Math.random() * 6.3, vr: (Math.random() - 0.5) * 0.35, col: colors[i % colors.length], round: Math.random() < 0.3, delay: Math.random() * 250 };
+    });
+    const t0 = performance.now(); let last = t0;
+    (function frame(t) {
+      const k = Math.min(2.5, (t - last) / 16.7); last = t; const el = t - t0;
+      g.clearRect(0, 0, W, H);
+      const fade = calm ? Math.max(0, 1 - el / 1800) : Math.max(0, 1 - Math.max(0, el - 2300) / 900);
+      for (const p of parts) {
+        if (el < p.delay) continue;
+        if (calm) { if (!p.placed) { p.placed = true; p.x = Math.random() * W; p.y = H * (0.12 + Math.random() * 0.45); } } else {
+        p.vy += 0.28 * k; p.vx *= Math.pow(0.985, k); p.x += p.vx * k; p.y += p.vy * k; p.rot += p.vr * k; }
+        g.save(); g.globalAlpha = fade; g.translate(p.x, p.y); g.rotate(p.rot); g.fillStyle = p.col;
+        if (p.round) { g.beginPath(); g.arc(0, 0, p.s / 2, 0, Math.PI * 2); g.fill(); }
+        else g.fillRect(-p.s / 2, -p.s * 0.8, p.s, p.s * 1.6 * Math.abs(Math.cos(p.rot * 1.7)) + 1);
+        g.restore();
+      }
+      if (el < 3200) requestAnimationFrame(frame); else c.remove();
+    })(t0);
+  }
+
   function runAnalysis() {
     setTimeout(() => {
       const d = decide();
@@ -391,6 +424,7 @@
         state.card = { limit: d.limit, offered: d.offered, last4: digits(o.cpf).slice(-4) || '0000', holder: (o.nome || '').split(' ')[0].toUpperCase(), estudante: !!o.estudante, formatura: o.formatura };
         save(); track('approved', { limit: d.limit });
         go('#/aprovado');
+        setTimeout(celebrate, 120);
       } else {
         state.lastRefusal = d; save(); track('refused', { reason: d.reason });
         go('#/recusa');
@@ -486,7 +520,7 @@
       save(); track('interest', { perk: el.dataset.interest }); render(); return;
     }
     if (el.hasAttribute('data-notify')) { state.notifyMe = true; save(); track('notify_me'); render(); return; }
-    if (el.hasAttribute('data-soon')) { toast('Fora do escopo deste protótipo.'); return; }
+    if (el.hasAttribute('data-soon')) { toast('Em breve no app. Neste protótipo, só o cartão está disponível.'); return; }
     if (el.dataset.pick) { const i = $('#novo'); i.value = el.dataset.pick; i.focus(); return; }
     if (el.dataset.search) { go('#/busca?q=' + encodeURIComponent(el.dataset.search)); track('search', { q: el.dataset.search }); return; }
     if (el.dataset.go) { e.preventDefault(); go(el.dataset.go); }
