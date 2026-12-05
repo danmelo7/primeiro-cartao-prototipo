@@ -16,6 +16,7 @@ O participante faz o teste **sozinho, no próprio celular**. O app conduz cada p
 | P4 | Gabriel | https://danmelo7.github.io/primeiro-cartao-prototipo/?teste=1&p=P4 |
 | P5 | (reserva) | https://danmelo7.github.io/primeiro-cartao-prototipo/?teste=1&p=P5 |
 | P6 | (reserva) | https://danmelo7.github.io/primeiro-cartao-prototipo/?teste=1&p=P6 |
+| TESTE | Só para vocês ensaiarem | https://danmelo7.github.io/primeiro-cartao-prototipo/?teste=1&p=TESTE · não misture com os resultados reais |
 
 **Quem pode participar:** pessoas de 18 a 29 anos, de preferência **sem conta no Banco do Brasil**. Se a pessoa tiver conta no BB, tudo bem, mas anote isso na sua lista.
 

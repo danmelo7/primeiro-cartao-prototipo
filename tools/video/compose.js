@@ -7,7 +7,7 @@ const launch = require('../browser');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 let scenes = JSON.parse(fs.readFileSync(path.join(__dirname, 'out', 'scenes.json'), 'utf8'));
-if (process.env.QUICK) scenes = [0, 1, 5, 8, 31, 34].map((i) => Object.assign({}, scenes[i], { dur: 2 }));
+if (process.env.QUICK) scenes = [0, 1, 4, 9, 22, 26].map((i) => Object.assign({}, scenes[i], { dur: 2 }));
 const font = (f) => fs.readFileSync(path.join(ROOT, 'app', 'fonts', f)).toString('base64');
 const fonts = { tit: font('BancoDoBrasilTitulos-Bold.ttf'), txt: font('BancoDoBrasilTextos-Regular.ttf'), med: font('BancoDoBrasilTextos-Medium.ttf') };
 const outArg = process.argv[2] || path.join(ROOT, 'pesquisa', 'Simulacao-Teste-Usabilidade-Wave');
@@ -27,7 +27,7 @@ const outArg = process.argv[2] || path.join(ROOT, 'pesquisa', 'Simulacao-Teste-U
     const imgs = await Promise.all(scenes.map((s) => s.img ? new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = s.img; }) : null));
     const cv = document.getElementById('c'); const ctx = cv.getContext('2d');
     const C = { brand: '#465EFF', deep: '#3333BD', ink: '#1E2163', text: '#22242C', muted: '#5E6371', bg: '#F1F3FE', soft: '#DCE1FF', sky: '#54DCFC' };
-    const STAGES = ['Convite', 'Chamada', 'Abertura', 'Tarefas', 'Fechamento', 'Guardar e enviar'];
+    const STAGES = ['Convite', 'Instruções', 'Tarefas', 'Questionário', 'Enviar'];
     const F = (w, px, fam) => `${w} ${px}px "${fam}"`;
 
     function wrap(text, x, y, maxW, lh, maxLines) {
@@ -121,7 +121,7 @@ const outArg = process.argv[2] || path.join(ROOT, 'pesquisa', 'Simulacao-Teste-U
       background(false); header(false);
       pill(sc.label, 200, 160);
       ctx.fillStyle = C.ink; ctx.font = F(700, 62, 'BB Titulos'); ctx.fillText(sc.title, 200, 290);
-      const cols = [['tipo', 'Linha', 140], ['tarefa', 'Tarefa', 140], ['sucesso_objetivo', 'Sucesso', 160], ['declarou', 'Declarou', 190], ['tempo_ate_objetivo_s', 'Tempo até objetivo (s)', 300], ['toques_ate_objetivo', 'Toques', 140], ['telas_ate_objetivo', 'Telas', 120], ['seq', 'SEQ (1–7)', 160], ['sus', 'SUS (0–100)', 180]];
+      const cols = [['tipo', 'Linha', 130], ['tarefa', 'Tarefa', 110], ['sucesso_objetivo', 'Sucesso', 140], ['declarou', 'Declarou', 170], ['tempo_ate_objetivo_s', 'Tempo até objetivo (s)', 290], ['toques_ate_objetivo', 'Toques', 120], ['telas_ate_objetivo', 'Telas', 110], ['seq', 'SEQ (1–7)', 150], ['sus', 'SUS (0–100)', 170], ['nps', 'Recom. (0–10)', 140]];
       let x = 200, y = 360;
       ctx.fillStyle = C.ink; rr(200, y, 1530, 60, 12); ctx.fill();
       ctx.font = F(500, 24, 'BB Textos'); ctx.fillStyle = '#fff';
@@ -134,7 +134,7 @@ const outArg = process.argv[2] || path.join(ROOT, 'pesquisa', 'Simulacao-Teste-U
         y += 58;
       });
       ctx.font = F(400, 26, 'BB Textos'); ctx.fillStyle = C.muted;
-      y = wrap('O CSV também traz: participante, versão, tempo e toques totais, tempo-alvo, comentário, caminho de telas e data.', 200, y + 50, 1530, 38);
+      y = wrap('A mensagem também traz: código, versão, tempo até a oferta, tempo e toques totais, comentários, as respostas abertas, o perfil, o caminho de telas e a data.', 200, y + 50, 1530, 38);
       ctx.fillStyle = '#9C2449'; wrap(sc.note || '', 200, y + 10, 1530, 38);
     }
 
