@@ -18,6 +18,31 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # Fonte BB (proprietária): não fica no repositório. Vem de segredos do repositório, já reduzida
+      # aos caracteres do app (woff2), e só existe no site publicado. Sem os segredos, o app usa a fonte do sistema.
+      - name: Fontes BB a partir dos segredos
+        env:
+          TX_REG: ${{ secrets.FONT_TX_REG }}
+          TX_MED: ${{ secrets.FONT_TX_MED }}
+          TX_BOLD: ${{ secrets.FONT_TX_BOLD }}
+          TT_MED: ${{ secrets.FONT_TT_MED }}
+          TT_BOLD: ${{ secrets.FONT_TT_BOLD }}
+        run: |
+          if [ -z "$TX_REG" ]; then echo "Segredos das fontes ausentes: segue com a fonte do sistema."; exit 0; fi
+          mkdir -p app/fonts
+          printf '%s' "$TX_REG"  | base64 -d > app/fonts/t400.woff2
+          printf '%s' "$TX_MED"  | base64 -d > app/fonts/t500.woff2
+          printf '%s' "$TX_BOLD" | base64 -d > app/fonts/t700.woff2
+          printf '%s' "$TT_MED"  | base64 -d > app/fonts/h500.woff2
+          printf '%s' "$TT_BOLD" | base64 -d > app/fonts/h700.woff2
+          cat > app/fonts/fonts.css <<'CSS'
+          @font-face { font-family: "BB Textos"; src: url("t400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+          @font-face { font-family: "BB Textos"; src: url("t500.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
+          @font-face { font-family: "BB Textos"; src: url("t700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+          @font-face { font-family: "BB Titulos"; src: url("h500.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
+          @font-face { font-family: "BB Titulos"; src: url("h700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+          CSS
+          ls -la app/fonts
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

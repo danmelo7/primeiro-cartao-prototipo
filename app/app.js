@@ -34,10 +34,9 @@
     alert: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.8V13"/><path d="M12 16.1v.1"/>',
     chevron: '<path d="m9.5 6 6 6-6 6"/>'
   };
-  // Fonte proprietária do BB: carregada só quando servida localmente (prints, PDF, vídeo). Não é publicada.
-  if (/^(localhost|127.0.0.1|[::1])$/.test(location.hostname)) {
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fonts/fonts.css'; document.head.appendChild(l);
-  }
+  // Fonte proprietária do BB: não fica no repositório. Localmente vem de app/fonts/ (ignorada pelo Git);
+  // no site publicado, a publicação gera app/fonts/ a partir de segredos do GitHub (versão reduzida, woff2).
+  { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fonts/fonts.css'; document.head.appendChild(l); }
   const ic = (name, cls) => `<svg class="icon ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name] || ''}</svg>`;
 
   // ---------- Dados simulados ----------

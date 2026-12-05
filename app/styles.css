@@ -3,8 +3,8 @@
    Azul #465EFF = cor principal (texto branco sobre ele: AA 4,8). Azul escuro #3333BD = profundidade (AAA 8,9 com branco).
    Azul claro #54DCFC = só decorativo (não passa AA como texto sobre branco). Amarelo: apenas no chip do cartão.
    Tipografia: BB Títulos (títulos) e BB Textos (corpo). A fonte é proprietária do BB (© Banco do Brasil S.A.,
-   todos os direitos reservados): NÃO vai para o repositório público. Localmente (prints, PDF, vídeo) é carregada
-   de app/fonts/ (ignorada pelo Git); no site público cai na fonte do sistema. */
+   todos os direitos reservados): NÃO vai para o repositório público. Localmente é carregada
+   de app/fonts/ (ignorada pelo Git); no site publicado, a publicação gera app/fonts/ a partir de segredos do GitHub. */
 :root {
   --brand: #465EFF;          /* Azul BB (Pantone 2387 C) */
   --brand-strong: #3B50E0;   /* pressionado */
