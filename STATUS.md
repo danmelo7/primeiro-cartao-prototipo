@@ -19,7 +19,7 @@ Atualizado: 04/12/2026 · Quadro: https://trello.com/b/LNj0XSvu/meu-quadro-do-tr
 
 ## Em andamento
 - ✅ Publicado: https://danmelo7.github.io/primeiro-cartao-prototipo/ (repo: https://github.com/danmelo7/primeiro-cartao-prototipo)
-- Testes de usabilidade (D e G, 05 e 06/12)
+- Testes de usabilidade (D e G, 05 e 06/12). **App v1.3 (05/12):** teste autoaplicado pelo link com código (`?teste=1&p=P1`), 4 tarefas (T1 oferta+pedido, T2 recusa da Bia preenchida pelo botão, T3 descontos, T4 trilha), faixa de teste de alto contraste, questionário final com perfil, envio por WhatsApp, barra de rolagem arrastável e visual com ondas. Convite e dúvidas: `pesquisa/roteiro-participante.md`. **Desatualizados:** o PDF do kit e o vídeo de simulação mostram o fluxo antigo (5 tarefas, moderado)
 - 26 Relatório (Entregável 1): esqueleto em `entregaveis/relatorio/TC-Fase3-Grupo33-Relatorio.docx` (04/12), gerado por `tools/relatorio/gerar-relatorio.js`. Conteúdo pronto nas seções 0, 1.1, 2.1, 2.2 e 3.3 (parcial); pendências em caixas amarelas e itens a confirmar em caixas azuis
 
 ## Backlog
@@ -31,6 +31,7 @@ Comentários com links nos cards 2, 3, 5, 6, 12, 13, 14, 15, 17, 18 e 25. **Pend
 ## Decisões registradas
 | Data | Decisão | Base |
 |---|---|---|
+| 05/12 | **Teste autoaplicado (app v1.3).** O participante faz sozinho pelo link com código; T1 e T2 antigas viram uma tarefa só (4 tarefas); na recusa, o botão de teste preenche a Bia (sem ditar); perfil coletado no questionário final; envio por WhatsApp no lugar do CSV; visual com ondas e tons da paleta; barra de rolagem própria | Teste do Danilo no protótipo em 05/12: botões e instruções pouco visíveis, falta de barra de rolagem com o teclado aberto, app "pálido", T1 e T2 parecidas, ditar dados é ruim |
 | 04/12 | **Público do MVP: jovens de 18 a 29 anos que NÃO são correntistas do BB** (substitui "correntistas sem cartão") | Decisão do Danilo em 04/12 |
 | 04/12 | F1 deixa de ser "pré-aprovada na home do correntista" e vira oferta na tela inicial do app para não clientes e na busca, com faixa de limite (R$ 300 a 1.500, ilustrativa) e resposta na hora | Consequência do novo público (sem relacionamento, não há pré-aprovação) |
 | 04/12 | F2: pedido **sem abrir conta corrente**, em 3 telas | Dor nº 1 da adesão na Fase 2 ("exige abertura de conta corrente") |

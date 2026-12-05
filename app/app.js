@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  const VERSION = 'v1';  // visual 1.2
+  const VERSION = 'v1.3';  // visual 1.3 · modo teste autoaplicado
   const KEY_STATE = 'pc_state';
   const KEY_EVENTS = 'pc_events';
   const KEY_TEST = 'pc_test_results';
@@ -468,15 +468,17 @@
   });
   document.addEventListener('click', (e) => {
     const inPhone = e.target.closest('#phone');
-    if (inPhone && test.active) test.tap();
+    if (inPhone && test.active && !e.target.closest('.sbar')) test.tap();
     const el = e.target.closest('[data-go],[data-track],[data-fill],[data-interest],[data-notify],[data-soon],[data-pick],[data-search]');
     if (!el) return;
     if (el.dataset.track) track(el.dataset.track);
     if (el.dataset.fill) {
-      const p = TEST_PROFILES[el.dataset.fill]; const form = el.closest('form');
+      // No modo teste, cada tarefa define o perfil: T1 preenche o Lucas (aprova), T2 a Bia (recusa)
+      const prof = (test.run && test.run.task.profile) || el.dataset.fill;
+      const p = TEST_PROFILES[prof]; const form = el.closest('form');
       ['nome', 'cpf', 'nasc', 'cel', 'email'].forEach((k) => { form.elements[k].value = p[k]; });
       Object.assign(state.order, { ocup: p.ocup, renda: p.renda, estudante: p.estudante, formatura: p.formatura }); save();
-      track('fill_test_data', { profile: el.dataset.fill });
+      track('fill_test_data', { profile: prof }); toast('Dados de teste preenchidos. Toque em Continuar.');
       return;
     }
     if (el.dataset.interest) {
@@ -497,13 +499,21 @@
     t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1800);
   }
 
-  // ---------- Modo teste (?teste=1) ----------
+  // ---------- Modo teste (?teste=1&p=P1) · autoaplicado pelo participante ----------
+  // 4 tarefas em sequência → nota de facilidade (SEQ) → questionário final (SUS + 3 perguntas) → envio pelo WhatsApp.
   const TASKS = [
-    { id: 'T1', f: 'F1', text: 'Você quer um cartão de crédito sem anuidade. Encontre a oferta no app e descubra qual limite e quais benefícios ele oferece.', setup: 'prospect', goal: 'offer_view', target: 30 },
-    { id: 'T2', f: 'F2', text: 'Peça o cartão até conseguir usar o cartão virtual. Use o botão “Preencher com dados de teste”.', setup: 'prospect', goal: 'approved', target: 90 },
-    { id: 'T3', f: 'F2', text: 'Imagine que seu pedido foi recusado. Faça o pedido com os dados que o moderador vai ditar e descubra o que fazer depois da recusa.', setup: 'prospect', goal: 'refused', target: 120, note: 'Moderador dita: Bia Santos · CPF 111.444.777-35 · 02/09/2004 · (21) 99876-5432 · bia.teste@exemplo.com' },
-    { id: 'T4', f: 'F3', text: 'Você já tem o cartão. Descubra quais descontos em apps ele oferece e mostre interesse no que você mais usaria.', setup: 'approved', goal: 'interest', target: 30 },
-    { id: 'T5', f: 'F4', text: 'Descubra o que faz o seu limite crescer. Depois, peça para baixar seu limite para R$ 500.', setup: 'approved', goal: 'limit_lower', target: 60 }
+    { id: 'T1', f: 'F1+F2', text: 'Você quer um cartão de crédito sem anuidade. Encontre a oferta do Wave, veja o limite e os descontos e peça o cartão até ele ficar pronto para usar.',
+      hint: 'Na tela "Seus dados", toque em "Preencher com dados de teste". Não precisa digitar nada.', setup: 'prospect', goal: 'approved', sub: 'offer_view', target: 120, profile: 'A',
+      ask: 'O pedido foi mais rápido ou mais lento do que você esperava? Algum passo te deixou em dúvida?' },
+    { id: 'T2', f: 'F2', text: 'Agora imagine que você é a Bia, outra pessoa. Peça o cartão para ela. O pedido da Bia não vai ser aprovado: descubra por quê e o que ela pode fazer depois.',
+      hint: 'Toque de novo em "Preencher com dados de teste": desta vez ele preenche os dados da Bia.', setup: 'prospect', goal: 'refused', target: 90, profile: 'B',
+      ask: 'Pelo que você entendeu, o que a Bia pode fazer agora? Ficou claro por que não aprovou?' },
+    { id: 'T3', f: 'F3', text: 'Você já tem o cartão. Descubra quais descontos em apps ele oferece e mostre interesse no desconto que você mais usaria.',
+      hint: '', setup: 'approved', goal: 'interest', target: 30,
+      ask: 'Esses descontos fariam você usar este cartão como principal? Faltou algum?' },
+    { id: 'T4', f: 'F4', text: 'Descubra o que faz o seu limite crescer. Depois, peça para baixar o seu limite para R$ 500.',
+      hint: '', setup: 'approved', goal: 'limit_lower', target: 60,
+      ask: 'Você pediria um limite menor na vida real? Ficou claro como o limite cresce?' }
   ];
   const SUS = [
     'Eu acho que gostaria de usar este app com frequência.',
@@ -517,42 +527,86 @@
     'Eu me senti muito confiante usando o app.',
     'Eu precisei aprender várias coisas antes de conseguir usar o app.'
   ];
+  const COLS = ['tipo', 'participante', 'versao', 'tarefa', 'funcionalidade', 'sucesso_objetivo', 'declarou', 'tempo_ate_objetivo_s', 'toques_ate_objetivo', 'telas_ate_objetivo',
+    'tempo_ate_oferta_s', 'tempo_total_s', 'toques_total', 'telas_total', 'tempo_alvo_s', 'seq', 'sus', 'respostas', 'nps', 'trocaria_se', 'desistiria_se', 'idade', 'conta_bb', 'cartao_principal', 'comentario', 'caminho', 'data'];
 
   const test = {
-    active: false, run: null, timer: null,
+    active: false, run: null, timer: null, cfg: null,
     init() {
       const qs = new URLSearchParams(location.search);
       if (qs.get('teste') !== '1') return;
       this.active = true;
-      const cfg = store.get(KEY_TESTCFG, { p: '' });
-      const bar = $('#testbar'); bar.hidden = false;
-      bar.innerHTML = `<b>Modo teste</b>
-        <label style="margin:0;color:#fff">Participante <input id="tb-p" size="4" value="${esc(cfg.p)}" placeholder="P1" aria-label="Código do participante"></label>
-        <select id="tb-task" aria-label="Tarefa">${TASKS.map((t) => `<option value="${t.id}">${t.id} · ${t.f}</option>`).join('')}</select>
-        <button class="go" id="tb-start">Iniciar tarefa</button>
-        <button class="end" id="tb-done" hidden>Terminei</button>
-        <button class="quit" id="tb-quit" hidden>Desisti</button>
-        <span class="meter" id="tb-meter" aria-live="off">0s · 0 toques</span>
-        <button class="neutral" id="tb-sus">SUS</button>
-        <button class="neutral" id="tb-csv">Exportar CSV</button>
-        <button class="neutral" id="tb-copy">Copiar</button>
-        <span id="tb-count" class="small" style="color:#bbb"></span>
-        <div class="taskbox" id="tb-text" hidden></div>`;
-      $('#tb-p').addEventListener('change', (e) => store.set(KEY_TESTCFG, { p: e.target.value.trim() }));
-      $('#tb-start').onclick = () => this.start();
-      $('#tb-done').onclick = () => this.finish(true);
-      $('#tb-quit').onclick = () => this.finish(false);
-      $('#tb-sus').onclick = () => this.sus();
-      $('#tb-csv').onclick = () => this.csv();
-      $('#tb-copy').onclick = () => this.copy();
-      this.count();
+      document.body.classList.add('has-testbar');
+      this.cfg = Object.assign({ p: '', idx: 0, consent: false, susDone: false }, store.get(KEY_TESTCFG, {}));
+      const p = (qs.get('p') || '').trim().toUpperCase();
+      if (p && p !== this.cfg.p) this.cfg = { p, idx: 0, consent: false, susDone: false }; // novo participante neste aparelho
+      if (p && store.get(KEY_TEST, []).some((r) => r.participante !== p)) store.set(KEY_TEST, store.get(KEY_TEST, []).filter((r) => r.participante === p));
+      this.saveCfg();
+      $('#testbar').hidden = false;
+      this.paint();
+      if (!this.cfg.consent || !this.cfg.p) this.welcome();
     },
-    count() { $('#tb-count').textContent = store.get(KEY_TEST, []).length + ' registros'; },
+    saveCfg() { store.set(KEY_TESTCFG, this.cfg); },
+    // Faixa do teste: mostra sempre o próximo passo, com um único botão principal
+    paint() {
+      const bar = $('#testbar'); const c = this.cfg; const n = TASKS.length;
+      const help = `<button class="tb-help" id="tb-help" aria-label="Ver instruções do teste">?</button>`;
+      if (this.run) {
+        const t = this.run.task;
+        bar.innerHTML = `<div class="tb-head"><span class="tb-step">Tarefa ${TASKS.indexOf(t) + 1} de ${n} · em andamento</span><span class="tb-meter" id="tb-meter">0s</span>${help}</div>
+          <div class="tb-task"><p>${esc(t.text)}</p>${t.hint ? `<p class="tb-hint">${esc(t.hint)}</p>` : ''}</div>
+          <div class="tb-actions"><button class="tb-btn done" id="tb-done">✓ Terminei</button><button class="tb-btn quit" id="tb-quit">Não consegui</button></div>`;
+        $('#tb-done').onclick = () => this.finish(true);
+        $('#tb-quit').onclick = () => { if (confirm('Quer mesmo encerrar esta tarefa sem concluir? Tudo bem, isso também ajuda a gente.')) this.finish(false); };
+        this.meter();
+      } else if (c.idx < n) {
+        const t = TASKS[c.idx];
+        bar.innerHTML = `<div class="tb-head"><span class="tb-step">Tarefa ${c.idx + 1} de ${n} · leia e toque em Começar</span>${help}</div>
+          <div class="tb-task"><p>${esc(t.text)}</p>${t.hint ? `<p class="tb-hint">${esc(t.hint)}</p>` : ''}</div>
+          <div class="tb-actions"><button class="tb-btn go" id="tb-start">Começar tarefa ${c.idx + 1}</button></div>`;
+        $('#tb-start').onclick = () => this.start();
+      } else if (!c.susDone) {
+        bar.innerHTML = `<div class="tb-head"><span class="tb-step">Tarefas concluídas · falta 1 etapa</span>${help}</div>
+          <div class="tb-task"><p>Última etapa: o questionário final, com 10 frases sobre o app e 6 perguntas rápidas. Leva uns 3 minutos.</p></div>
+          <div class="tb-actions"><button class="tb-btn go" id="tb-sus">Responder o questionário final</button></div>`;
+        $('#tb-sus').onclick = () => this.sus();
+      } else {
+        bar.innerHTML = `<div class="tb-head"><span class="tb-step">Teste concluído · obrigado!</span>${help}</div>
+          <div class="tb-task"><p>Falta só enviar: toque no botão verde e mande a mensagem para quem te convidou.</p></div>
+          <div class="tb-actions"><button class="tb-btn wa" id="tb-send">Enviar resultados pelo WhatsApp</button><button class="tb-btn quit" id="tb-copy">Copiar</button></div>`;
+        $('#tb-send').onclick = () => this.send();
+        $('#tb-copy').onclick = () => this.copy();
+      }
+      $('#tb-help').onclick = () => this.welcome();
+      if (window.__sbar) window.__sbar();
+    },
+    welcome() {
+      const c = this.cfg; const first = !c.consent;
+      modal(`<p class="eyebrow">Teste do app Wave</p><h2>Antes de começar, leia com calma (1 minuto)</h2>
+        <ol class="howto">
+          <li><b>O que é:</b> um protótipo de cartão de crédito para jovens. A gente está testando <b>o app, não você</b>. Não existe resposta certa ou errada.</li>
+          <li><b>Como funciona:</b> são <b>4 tarefas curtas</b> e um <b>questionário final</b>. Leva uns 10 minutos.</li>
+          <li><b>A faixa escura no topo</b> é do teste: ela mostra a tarefa e os botões. O resto da tela é o app.</li>
+          <li>Em cada tarefa: leia, toque em <b>Começar</b>, faça no app e toque em <b>✓ Terminei</b> quando achar que concluiu. Se travar, toque em <b>Não consegui</b>.</li>
+          <li><b>Não use seus dados reais.</b> No pedido, toque em <b>"Preencher com dados de teste"</b>. Não precisa digitar nada.</li>
+          <li>Para rolar a tela, arraste o dedo ou use a <b>barra azul</b> à direita.</li>
+          <li>No fim, toque em <b>Enviar resultados pelo WhatsApp</b> e mande a mensagem para quem te convidou.</li>
+        </ol>
+        <p class="small">Sua participação é anônima: você aparece só como um código. Nada é enviado sem você tocar em Enviar. Você pode parar quando quiser.</p>
+        ${c.p ? `<p class="small">Seu código: <b>${esc(c.p)}</b></p>` : `<div class="field"><label for="w-p">Seu código de participante (quem te convidou informa, ex.: P3)</label><input id="w-p" maxlength="4" autocomplete="off" style="text-transform:uppercase"></div>`}
+        ${first ? `<label class="check" style="margin-top:12px"><input type="checkbox" id="w-ok"> Li e concordo em participar do teste.</label>` : ''}
+        <button class="btn primary" id="w-go" style="margin-top:14px" ${first ? 'disabled' : ''}>${first ? 'Entendi, vamos começar' : 'Voltar ao teste'}</button>`, (root, close) => {
+        const ok = $('#w-ok', root); const pi = $('#w-p', root); const go = $('#w-go', root);
+        const upd = () => { go.disabled = (ok && !ok.checked) || (pi && !pi.value.trim()); };
+        if (ok) ok.onchange = upd; if (pi) pi.oninput = upd;
+        go.onclick = () => {
+          if (pi) c.p = pi.value.trim().toUpperCase();
+          c.consent = true; this.saveCfg(); close(); this.paint();
+        };
+      }, { locked: first });
+    },
     start() {
-      const p = $('#tb-p').value.trim();
-      if (!p) { alert('Digite o código do participante (ex.: P1).'); return; }
-      const t = TASKS.find((x) => x.id === $('#tb-task').value);
-      // prepara o estado inicial da tarefa
+      const t = TASKS[this.cfg.idx];
       state = fresh();
       if (t.setup === 'approved') {
         Object.assign(state.order, TEST_PROFILES.A);
@@ -560,112 +614,178 @@
         state.card = { limit: 1000, offered: 1000, last4: '8909', holder: 'LUCAS', estudante: false, formatura: '' };
       }
       save();
-      this.run = { p, task: t, t0: performance.now(), taps: 0, screens: 0, goal: false, path: [] };
-      $('#tb-text').hidden = false;
-      $('#tb-text').textContent = `${t.id}: ${t.text}` + (t.note ? `  [${t.note}]` : '');
-      $('#tb-start').hidden = true; $('#tb-done').hidden = false; $('#tb-quit').hidden = false;
-      $('#tb-task').disabled = true;
-      this.timer = setInterval(() => this.meter(), 500);
-      go(t.setup === 'approved' ? '#/home' : '#/home');
+      this.run = { p: this.cfg.p, task: t, t0: performance.now(), taps: 0, screens: 0, goal: false, path: [] };
+      this.paint();
+      this.timer = setInterval(() => this.meter(), 1000);
+      go('#/home');
     },
-    tap() { if (this.run) { this.run.taps++; this.meter(); } },
+    tap() { if (this.run) this.run.taps++; },
     onScreen() { if (this.run) { this.run.screens++; this.run.path.push(parse().name + (parse().arg ? '/' + parse().arg : '')); } },
     onEvent(name) {
-      if (this.run && name === this.run.task.goal && !this.run.goal) {
-        this.run.goal = true;
-        this.run.tGoal = (performance.now() - this.run.t0) / 1000;
-        this.run.tapsGoal = this.run.taps;
-        this.run.screensGoal = this.run.screens;
+      const r = this.run; if (!r) return;
+      if (name === r.task.sub && r.tSub == null) r.tSub = (performance.now() - r.t0) / 1000;
+      if (name === r.task.goal && !r.goal) {
+        r.goal = true; r.tGoal = (performance.now() - r.t0) / 1000; r.tapsGoal = r.taps; r.screensGoal = r.screens;
       }
     },
-    meter() { if (this.run) $('#tb-meter').textContent = `${Math.round((performance.now() - this.run.t0) / 1000)}s · ${this.run.taps} toques`; },
+    meter() { const m = $('#tb-meter'); if (this.run && m) m.textContent = `${Math.round((performance.now() - this.run.t0) / 1000)}s`; },
     finish(declared) {
       const r = this.run; if (!r) return;
       clearInterval(this.timer);
       const total = (performance.now() - r.t0) / 1000;
-      const t = r.task;
-      modal(`<h2>${t.id} · Quão fácil foi esta tarefa?</h2>
-        <p class="small">1 = muito difícil · 7 = muito fácil</p>
+      const t = r.task; const i = TASKS.indexOf(t);
+      modal(`<p class="eyebrow">Tarefa ${i + 1} de ${TASKS.length} · ${declared ? 'concluída' : 'encerrada'}</p><h2>Quão fácil foi esta tarefa?</h2>
         <div class="scale" id="seq">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<button type="button" aria-pressed="false" data-v="${n}">${n}</button>`).join('')}</div>
-        <div class="scale-legend"><span>Muito difícil</span><span>Muito fácil</span></div>
-        <label for="seq-c" style="margin-top:12px">Comentário ou observação do moderador (opcional)</label>
-        <textarea id="seq-c"></textarea>
-        <button class="btn primary" id="seq-ok" style="margin-top:12px" disabled>Salvar</button>`, (root, close) => {
-        let v = null;
+        <div class="scale-legend"><span>1 · Muito difícil</span><span>7 · Muito fácil</span></div>
+        <label for="seq-c" style="margin-top:14px">${esc(t.ask)} <span class="small">(opcional)</span></label>
+        <textarea id="seq-c" placeholder="Escreva do seu jeito"></textarea>
+        <button class="btn primary" id="seq-ok" style="margin-top:12px" disabled>Escolha uma nota de 1 a 7</button>`, (root, close) => {
+        let v = null; const ok = $('#seq-ok', root);
         root.querySelectorAll('#seq button').forEach((b) => b.onclick = () => {
           v = Number(b.dataset.v); root.querySelectorAll('#seq button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-          $('#seq-ok', root).disabled = false;
+          ok.disabled = false; ok.textContent = i < TASKS.length - 1 ? 'Salvar e ir para a próxima tarefa' : 'Salvar e ir para o questionário final';
         });
-        $('#seq-ok', root).onclick = () => {
-          const rows = store.get(KEY_TEST, []);
-          rows.push({
+        ok.onclick = () => {
+          this.push({
             tipo: 'tarefa', participante: r.p, tarefa: t.id, funcionalidade: t.f, versao: VERSION,
             sucesso_objetivo: r.goal ? 'sim' : 'nao', declarou: declared ? 'terminou' : 'desistiu',
             tempo_ate_objetivo_s: r.goal ? r.tGoal.toFixed(1) : '', toques_ate_objetivo: r.goal ? r.tapsGoal : '', telas_ate_objetivo: r.goal ? r.screensGoal : '',
+            tempo_ate_oferta_s: r.tSub != null ? r.tSub.toFixed(1) : '',
             tempo_total_s: total.toFixed(1), toques_total: r.taps, telas_total: r.screens, tempo_alvo_s: t.target,
             seq: v, comentario: $('#seq-c', root).value.trim(), caminho: r.path.join(' > '), data: new Date().toISOString()
           });
-          store.set(KEY_TEST, rows);
-          close(); this.reset(); this.count();
+          this.run = null; this.cfg.idx = i + 1; this.saveCfg();
+          state = fresh(); save(); go('#/home');
+          close(); this.paint();
+          if (this.cfg.idx >= TASKS.length) this.susIntro();
         };
-      });
+      }, { locked: true });
     },
-    reset() {
-      this.run = null; $('#tb-text').hidden = true;
-      $('#tb-start').hidden = false; $('#tb-done').hidden = true; $('#tb-quit').hidden = true; $('#tb-task').disabled = false;
-      $('#tb-meter').textContent = '0s · 0 toques';
-      const sel = $('#tb-task'); if (sel.selectedIndex < sel.options.length - 1) sel.selectedIndex++;
+    push(row) { const rows = store.get(KEY_TEST, []); rows.push(row); store.set(KEY_TEST, rows); },
+    susIntro() {
+      modal(`<p class="eyebrow">As 4 tarefas acabaram</p><h2>Falta só o questionário final</h2>
+        <p>São <b>10 frases sobre o app</b>. Para cada uma, toque num número de <b>1 (discordo totalmente)</b> a <b>5 (concordo totalmente)</b>. Responda pela primeira impressão.</p>
+        <p>Depois vêm <b>6 perguntas rápidas</b> (3 sobre o app e 3 sobre você) e o botão para enviar seus resultados. Leva uns 3 minutos.</p>
+        <button class="btn primary" id="si-go" style="margin-top:8px">Responder agora</button>`, (root, close) => {
+        $('#si-go', root).onclick = () => { close(); this.sus(); };
+      }, { locked: true });
     },
     sus() {
-      const p = $('#tb-p').value.trim();
-      if (!p) { alert('Digite o código do participante (ex.: P1).'); return; }
-      modal(`<h2>Questionário final (SUS)</h2><p class="small">1 = discordo totalmente · 5 = concordo totalmente</p>
-        ${SUS.map((q, i) => `<div class="sus-item"><p style="margin:0 0 4px"><b>${i + 1}.</b> ${q}</p><div class="scale five" data-i="${i}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" aria-pressed="false" data-v="${n}" aria-label="${n}">${n}</button>`).join('')}</div></div>`).join('')}
-        <label for="sus-c" style="margin-top:12px">O que você mudaria no app? (opcional)</label><textarea id="sus-c"></textarea>
-        <button class="btn primary" id="sus-ok" style="margin-top:12px" disabled>Salvar</button>`, (root, close) => {
-        const ans = new Array(10).fill(null);
-        root.querySelectorAll('.scale.five').forEach((g) => g.querySelectorAll('button').forEach((b) => b.onclick = () => {
-          ans[Number(g.dataset.i)] = Number(b.dataset.v);
+      const scale = (name, n, from) => `<div class="scale ${n === 5 ? 'five' : 'eleven'}" data-q="${name}">${Array.from({ length: n }, (_, k) => k + from).map((v) => `<button type="button" aria-pressed="false" data-v="${v}">${v}</button>`).join('')}</div>`;
+      modal(`<p class="eyebrow">Questionário final · parte 1 de 2</p><h2>O que você achou do app?</h2>
+        <p class="small">Para cada frase: <b>1 = discordo totalmente</b> · <b>5 = concordo totalmente</b></p>
+        ${SUS.map((q, i) => `<div class="sus-item" id="si-${i}"><p><b>${i + 1}.</b> ${q}</p>${scale('s' + i, 5, 1)}<div class="scale-legend"><span>Discordo</span><span>Concordo</span></div></div>`).join('')}
+        <p class="eyebrow" style="margin-top:18px">Parte 2 de 2 · 3 perguntas rápidas</p>
+        <div class="sus-item"><p><b>11.</b> De 0 a 10, quanto você recomendaria este cartão a um amigo?</p>${scale('nps', 11, 0)}<div class="scale-legend"><span>0 · Nada</span><span>10 · Com certeza</span></div></div>
+        <label for="q-troca" style="margin-top:12px">12. O que faria você trocar o seu cartão principal por este? <span class="small">(opcional)</span></label><textarea id="q-troca"></textarea>
+        <label for="q-desist" style="margin-top:12px">13. Se você fosse pedir este cartão hoje, o que te faria desistir no meio? <span class="small">(opcional)</span></label><textarea id="q-desist"></textarea>
+        <p class="eyebrow" style="margin-top:18px">Sobre você · 3 perguntas rápidas</p>
+        <div class="sus-item"><p><b>14.</b> Você tem conta no Banco do Brasil?</p><div class="scale yn" data-q="bb"><button type="button" aria-pressed="false" data-v="sim">Sim</button><button type="button" aria-pressed="false" data-v="nao">Não</button></div></div>
+        <label for="q-idade" style="margin-top:12px">15. Sua idade <span class="small">(opcional)</span></label><input id="q-idade" inputmode="numeric" maxlength="2" autocomplete="off">
+        <label for="q-banco" style="margin-top:12px">16. De qual banco é o cartão de crédito que você mais usa? <span class="small">(opcional; se não tiver, escreva "nenhum")</span></label><input id="q-banco" maxlength="40" autocomplete="off">
+        <label for="sus-c" style="margin-top:12px">Quer comentar mais alguma coisa? <span class="small">(opcional)</span></label><textarea id="sus-c"></textarea>
+        <button class="btn primary" id="sus-ok" style="margin-top:14px" disabled>Responda as perguntas de escolha (0 de 12)</button>`, (root, close) => {
+        const ans = {}; const ok = $('#sus-ok', root); const need = SUS.length + 2;
+        root.querySelectorAll('[data-q]').forEach((g) => g.querySelectorAll('button').forEach((b) => b.onclick = () => {
+          ans[g.dataset.q] = g.dataset.q === 'bb' ? b.dataset.v : Number(b.dataset.v);
           g.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-          $('#sus-ok', root).disabled = ans.some((a) => a == null);
+          g.closest('.sus-item').classList.add('answered');
+          const k = Object.keys(ans).length;
+          ok.disabled = k < need; ok.textContent = k < need ? `Responda as perguntas de escolha (${k} de ${need})` : 'Salvar e ver como enviar';
         }));
-        $('#sus-ok', root).onclick = () => {
-          const score = ans.reduce((s, a, i) => s + (i % 2 === 0 ? a - 1 : 5 - a), 0) * 2.5;
-          const rows = store.get(KEY_TEST, []);
-          rows.push({ tipo: 'sus', participante: p, versao: VERSION, sus: score, respostas: ans.join('|'), comentario: $('#sus-c', root).value.trim(), data: new Date().toISOString() });
-          store.set(KEY_TEST, rows); close(); this.count();
-          toast('SUS salvo: ' + score);
+        ok.onclick = () => {
+          const a = SUS.map((_, i) => ans['s' + i]);
+          const score = a.reduce((s, v, i) => s + (i % 2 === 0 ? v - 1 : 5 - v), 0) * 2.5;
+          this.push({ tipo: 'sus', participante: this.cfg.p, versao: VERSION, sus: score, respostas: a.join('|'), nps: ans.nps,
+            trocaria_se: $('#q-troca', root).value.trim(), desistiria_se: $('#q-desist', root).value.trim(), idade: digits($('#q-idade', root).value), conta_bb: ans.bb, cartao_principal: $('#q-banco', root).value.trim(), comentario: $('#sus-c', root).value.trim(), data: new Date().toISOString() });
+          this.cfg.susDone = true; this.saveCfg(); close(); this.paint(); this.thanks();
         };
+      }, { locked: true });
+    },
+    thanks() {
+      modal(`<p class="eyebrow">Teste concluído</p><h2>Obrigado! Falta só 1 passo</h2>
+        <p>Toque no botão verde. O WhatsApp vai abrir com os seus resultados já escritos: <b>escolha a conversa de quem te convidou e envie</b>.</p>
+        <button class="btn wa" id="th-send" style="margin-top:8px">Enviar resultados pelo WhatsApp</button>
+        <p class="small" style="margin-top:12px">Se o WhatsApp não abrir, toque em Copiar e cole na conversa.</p>
+        <button class="btn ghost" id="th-copy">Copiar resultados</button>
+        <button class="btn ghost" id="th-close" style="margin-top:8px;border:0">Fechar</button>`, (root, close) => {
+        $('#th-send', root).onclick = () => this.send();
+        $('#th-copy', root).onclick = () => this.copy();
+        $('#th-close', root).onclick = close;
       });
     },
-    toCsv() {
-      const rows = store.get(KEY_TEST, []);
-      const cols = ['tipo', 'participante', 'versao', 'tarefa', 'funcionalidade', 'sucesso_objetivo', 'declarou', 'tempo_ate_objetivo_s', 'toques_ate_objetivo', 'telas_ate_objetivo', 'tempo_total_s', 'toques_total', 'telas_total', 'tempo_alvo_s', 'seq', 'sus', 'respostas', 'comentario', 'caminho', 'data'];
-      const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-      return [cols.join(';')].concat(rows.map((r) => cols.map((c) => q(r[c])).join(';'))).join('\n');
+    message() {
+      const rows = store.get(KEY_TEST, []).filter((r) => r.participante === this.cfg.p);
+      const sus = rows.find((r) => r.tipo === 'sus');
+      const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""').replace(/\s*\n\s*/g, ' ') + '"';
+      const csv = [COLS.join(';')].concat(rows.map((r) => COLS.map((c) => q(r[c])).join(';'))).join('\n');
+      const resumo = TASKS.map((t) => { const r = rows.find((x) => x.tarefa === t.id); return `${t.id}: ${r ? (r.sucesso_objetivo === 'sim' ? 'concluiu' : 'não concluiu') + ', nota ' + r.seq : 'não feita'}`; }).join(' · ');
+      return `Teste Wave · ${this.cfg.p} · ${new Date().toLocaleDateString('pt-BR')}\n${resumo}${sus ? ' · SUS ' + sus.sus : ''}\n\n--- dados (não precisa ler) ---\n${csv}`;
     },
-    csv() {
-      const blob = new Blob(['﻿' + this.toCsv()], { type: 'text/csv;charset=utf-8' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-      a.download = `teste-usabilidade-${($('#tb-p').value || 'grupo').trim()}-${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(a); a.click(); a.remove();
+    send() {
+      const txt = this.message();
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      window.location.href = 'https://wa.me/?text=' + encodeURIComponent(txt);
     },
     copy() {
-      const txt = this.toCsv();
-      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('Resultados copiados.'), () => { prompt('Copie os resultados:', txt); });
+      const txt = this.message();
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('Copiado. Agora cole na conversa do WhatsApp.'), () => {
+        modal(`<h2>Copie os resultados</h2><p class="small">Toque e segure no texto, escolha Selecionar tudo e Copiar. Depois cole na conversa do WhatsApp.</p><textarea id="cp-t" readonly style="min-height:180px;font-size:12px"></textarea><button class="btn primary" id="cp-x" style="margin-top:10px">Fechar</button>`, (root, close) => {
+          const ta = $('#cp-t', root); ta.value = txt; ta.focus(); ta.select(); $('#cp-x', root).onclick = () => { close(); this.thanks(); };
+        });
+      });
     }
   };
 
-  function modal(html, wire) {
+  function modal(html, wire, opts) {
+    opts = opts || {};
     const root = $('#modal-root');
     root.innerHTML = `<div class="modal-back"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
     const close = () => { root.innerHTML = ''; };
+    if (!opts.locked) root.querySelector('.modal-back').addEventListener('click', (e) => { if (e.target.classList.contains('modal-back')) close(); });
     wire($('.modal', root), close);
-    const first = root.querySelector('button'); if (first) first.focus();
+    const m = $('.modal', root); m.scrollTop = 0; m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true });
   }
 
   // Exposto para testes automatizados
   window.__pc = { reset() { state = fresh(); save(); store.set(KEY_EVENTS, []); }, events: () => store.get(KEY_EVENTS, []), state: () => state };
+
+  // ---------- Barra de rolagem visível e arrastável (o celular esconde a barra nativa) ----------
+  (function scrollbar() {
+    const app = $('#app'); const phone = $('#phone');
+    const bar = document.createElement('div'); bar.className = 'sbar'; bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<div class="sbar-thumb"></div>'; phone.appendChild(bar);
+    const thumb = bar.firstChild; let drag = null;
+    function update() {
+      const ch = app.clientHeight, sh = app.scrollHeight;
+      bar.style.top = app.offsetTop + 'px'; bar.style.height = ch + 'px';
+      if (sh <= ch + 2) { bar.hidden = true; return; }
+      bar.hidden = false;
+      const th = Math.max(48, ch * ch / sh);
+      thumb.style.height = th + 'px';
+      thumb.style.transform = 'translateY(' + ((ch - th) * app.scrollTop / (sh - ch)) + 'px)';
+    }
+    function toScroll(y) { const ch = app.clientHeight, sh = app.scrollHeight, th = thumb.offsetHeight; app.scrollTop = (y / Math.max(1, ch - th)) * (sh - ch); }
+    bar.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add('on');
+      const r = bar.getBoundingClientRect(); const tr = thumb.getBoundingClientRect();
+      if (e.clientY < tr.top || e.clientY > tr.bottom) toScroll(e.clientY - r.top - thumb.offsetHeight / 2);
+      drag = { y: e.clientY, top: thumb.getBoundingClientRect().top - r.top };
+    });
+    bar.addEventListener('pointermove', (e) => { if (drag) toScroll(drag.top + e.clientY - drag.y); });
+    const end = () => { drag = null; bar.classList.remove('on'); };
+    bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+    app.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', update);
+    new MutationObserver(() => requestAnimationFrame(update)).observe(app, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    window.__sbar = () => requestAnimationFrame(update);
+    // Com o teclado aberto, leva o campo em foco para o meio da área visível
+    app.addEventListener('focusin', (e) => {
+      if (!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+      setTimeout(() => { e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }); update(); }, 350);
+    });
+  })();
 
   window.addEventListener('hashchange', render);
   test.init();
