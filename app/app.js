@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  const VERSION = 'v1.4.1';  // v1.3 + atalhos "em breve" e confete na aprovação
+  const VERSION = 'v2.0';  // v1.4.1 + ajustes dos testes: cliente não cai na oferta, descontos com interesse em qualquer lugar, atalho Descontos, teste travado até Começar
   const KEY_STATE = 'pc_state';
   const KEY_EVENTS = 'pc_events';
   const KEY_TEST = 'pc_test_results';
@@ -139,7 +139,8 @@
         <button class="btn primary" data-go="#/oferta" data-track="home_offer_click">Ver oferta</button></section>`}
       <div class="shortcuts" aria-label="Atalhos">
         <button class="shortcut soon" data-soon aria-label="Pix, em breve">${ic('pix')}Pix<em class="soon-tag" aria-hidden="true">Em breve</em></button>
-        <button class="shortcut soon" data-soon aria-label="Abrir conta, em breve">${ic('userplus')}Abrir conta<em class="soon-tag" aria-hidden="true">Em breve</em></button>
+        ${has ? `<button class="shortcut" data-go="#/cartao/descontos">${ic('bag')}Descontos</button>`
+          : `<button class="shortcut soon" data-soon aria-label="Abrir conta, em breve">${ic('userplus')}Abrir conta<em class="soon-tag" aria-hidden="true">Em breve</em></button>`}
         <button class="shortcut" data-go="${has ? '#/cartao' : '#/oferta'}">${ic('card')}Cartões</button>
         <button class="shortcut soon" data-soon aria-label="Ajuda, em breve">${ic('help')}Ajuda<em class="soon-tag" aria-hidden="true">Em breve</em></button>
       </div>
@@ -160,15 +161,29 @@
       </form>
       ${!q ? `<div><p class="small" style="margin:0 0 8px">Sugestões</p><div style="display:flex;gap:8px"><button class="btn ghost sm" data-search="cartão">cartão</button><button class="btn ghost sm" data-search="crédito">crédito</button></div></div>`
       : hit ? `<p class="small" style="margin:0">1 resultado para “${esc(q)}”</p>
-        <button class="card" style="text-align:left;border:0;cursor:pointer;display:flex;gap:12px;align-items:center;font:inherit" data-go="#/oferta" data-track="search_result_click">
+        ${state.stage === 'approved'
+          ? `<button class="card" style="text-align:left;border:0;cursor:pointer;display:flex;gap:12px;align-items:center;font:inherit" data-go="#/cartao" data-track="search_result_click">
           <span class="perk" style="padding:0;border:0"><span class="ic">${ic('card')}</span></span>
-          <span style="flex:1"><h3>${PRODUCT} · anuidade zero</h3><p>Primeiro cartão para quem tem de 18 a 29 anos, sem abrir conta corrente.</p></span>${ic('chevron', 'sm')}</button>`
+          <span style="flex:1"><h3>Meu cartão ${PRODUCT} · ativo</h3><p>Limite, fatura, descontos em apps e trilha do limite.</p></span>${ic('chevron', 'sm')}</button>`
+          : `<button class="card" style="text-align:left;border:0;cursor:pointer;display:flex;gap:12px;align-items:center;font:inherit" data-go="#/oferta" data-track="search_result_click">
+          <span class="perk" style="padding:0;border:0"><span class="ic">${ic('card')}</span></span>
+          <span style="flex:1"><h3>${PRODUCT} · anuidade zero</h3><p>Primeiro cartão para quem tem de 18 a 29 anos, sem abrir conta corrente.</p></span>${ic('chevron', 'sm')}</button>`}`
       : `<div class="empty" role="status">${ic('search', 'lg')}<p><b>Nada encontrado para “${esc(q)}”.</b></p><p>Tente “cartão” ou “crédito”.</p></div>`}
     </div>${tabbar('busca')}`;
   };
 
+  function perkList(withInterest) {
+    return PERKS.map((p) => {
+      if (!withInterest) return `<div class="perk"><div class="ic t-${p.id}">${ic(p.ic)}</div><div class="txt"><h3>${p.name}</h3><p>${p.desc}</p></div></div>`;
+      const on = state.interests.includes(p.id);
+      return `<div class="perk stack"><div class="ic t-${p.id}">${ic(p.ic)}</div><div class="txt"><h3>${p.name}</h3><p>${p.desc}</p>
+        <div class="act">${on ? `<span class="pill">${ic('check', 'sm')}Anotado</span>` : `<button class="btn ghost sm" data-interest="${p.id}" aria-label="Tenho interesse em ${p.name}">Tenho interesse</button>`}</div></div></div>`;
+    }).join('');
+  }
+
   screens.oferta = () => {
     track('offer_view');
+    const has = state.stage === 'approved';
     return `${top(PRODUCT, `Seu primeiro cartão de crédito, emitido pelo ${ISSUER}`, { back: '#/home', navy: true })}
     <div class="content">
       <section class="card">
@@ -181,14 +196,17 @@
       </section>
       <section class="card">
         <h2>Descontos em apps que você usa</h2>
-        ${PERKS.map((p) => `<div class="perk"><div class="ic t-${p.id}">${ic(p.ic)}</div><div class="txt"><h3>${p.name}</h3><p>${p.desc}</p></div></div>`).join('')}
-        <p class="small" style="margin-top:6px">Parceiros em definição. Benefícios ilustrativos.</p>
+        ${has ? '<p>Quais destes você usaria? Toque em “Tenho interesse”.</p>' : ''}
+        ${perkList(has)}
+        <p class="small" style="margin-top:6px">${has ? 'Parceiros em definição. Vamos te avisar quando o desconto estiver ativo.' : 'Os descontos ficam disponíveis quando o cartão é aprovado. Parceiros em definição; benefícios ilustrativos.'}</p>
       </section>
       <section class="card">
         <h3>Para quem é</h3><p>Pessoas de 18 a 29 anos, estudantes ou não, com CPF regular.</p>
       </section>
       <div class="notice info">${ic('shield', 'sm')}<span>Cartão emitido pelo ${ISSUER}, com a segurança de um banco com mais de 200 anos.</span></div>
-      <button class="btn primary" data-go="#/pedido/1" data-track="order_start">Pedir meu cartão · 3 passos</button>
+      ${has ? `<div class="notice ok">${ic('check', 'sm')}<span>Você já tem o ${PRODUCT}. Seu cartão está ativo, com limite de ${brl(state.card.limit)}.</span></div>
+      <button class="btn primary" data-go="#/cartao">Abrir meu cartão</button>`
+      : `<button class="btn primary" data-go="#/pedido/1" data-track="order_start">Pedir meu cartão · 3 passos</button>`}
     </div>`;
   };
 
@@ -198,6 +216,7 @@
   }
 
   screens.pedido = (step) => {
+    if (state.stage === 'approved') return screens.oferta();
     const o = state.order;
     step = Number(step) || 1;
     if (step === 1) return `${top('Seus dados', 'Passo 1 de 3', { back: '#/oferta', step: 1 })}
@@ -312,11 +331,7 @@
         <div class="kv"><span>Fatura atual</span><b>R$ 0,00</b></div>
         <div class="kv"><span>Vencimento</span><b>dia 10</b></div></section>
       <section class="card" aria-labelledby="dsc"><h2 id="dsc">Descontos em apps</h2><p>Quais destes você usaria? Toque em “Tenho interesse”.</p>
-        ${PERKS.map((p) => {
-          const on = state.interests.includes(p.id);
-          return `<div class="perk stack"><div class="ic t-${p.id}">${ic(p.ic)}</div><div class="txt"><h3>${p.name}</h3><p>${p.desc}</p>
-            <div class="act">${on ? `<span class="pill">${ic('check', 'sm')}Anotado</span>` : `<button class="btn ghost sm" data-interest="${p.id}" aria-label="Tenho interesse em ${p.name}">Tenho interesse</button>`}</div></div></div>`;
-        }).join('')}
+        ${perkList(true)}
         <p class="small" style="margin-top:6px">Parceiros em definição. Vamos te avisar quando o desconto estiver ativo.</p></section>
       <button class="btn dark" data-go="#/trilha">Como aumentar meu limite</button>
     </div>${tabbar('cartao')}`;
@@ -373,6 +388,7 @@
     const app = $('#app');
     app.innerHTML = html;
     app.scrollTop = 0;
+    if (r.name === 'cartao' && r.arg === 'descontos') { const d = $('#dsc', app); if (d) d.closest('section').scrollIntoView({ block: 'start' }); }
     const h1 = $('h1', app);
     document.title = (h1 ? h1.textContent.trim() + ' · ' : '') + 'Wave';
     app.focus({ preventScroll: true });
@@ -516,7 +532,9 @@
     }
     if (el.dataset.interest) {
       if (!state.interests.includes(el.dataset.interest)) state.interests.push(el.dataset.interest);
-      save(); track('interest', { perk: el.dataset.interest }); render(); return;
+      const app = $('#app'); const y = app.scrollTop; const perk = PERKS.find((p) => p.id === el.dataset.interest);
+      save(); track('interest', { perk: el.dataset.interest }); render(); app.scrollTop = y;
+      toast(`Anotado: ${perk ? perk.name.toLowerCase() : 'desconto'}. A gente te avisa quando estiver ativo.`); return;
     }
     if (el.hasAttribute('data-notify')) { state.notifyMe = true; save(); track('notify_me'); render(); return; }
     if (el.hasAttribute('data-soon')) { toast('Em breve no app. Neste protótipo, só o cartão está disponível.'); return; }
@@ -583,6 +601,7 @@
     // Faixa do teste: mostra sempre o próximo passo, com um único botão principal
     paint() {
       const bar = $('#testbar'); const c = this.cfg; const n = TASKS.length;
+      document.body.classList.toggle('test-locked', !this.run && c.idx < n);
       const help = `<button class="tb-help" id="tb-help" aria-label="Ver instruções do teste">?</button>`;
       if (this.run) {
         const t = this.run.task;
