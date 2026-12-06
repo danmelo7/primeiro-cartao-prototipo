@@ -1,6 +1,6 @@
 # STATUS · Tech Challenge Fase 3 (Grupo 33)
 
-Atualizado: 04/12/2026 · Quadro: https://trello.com/b/LNj0XSvu/meu-quadro-do-trello (conectado; este arquivo espelha o quadro)
+Atualizado: 06/12/2026 · Quadro: https://trello.com/b/LNj0XSvu/meu-quadro-do-trello (conectado; este arquivo espelha o quadro)
 
 ## Concluído
 - 1 Funcionalidades do MVP · 4 Questionário · 7 a 11 Entrevistas E1 a E3 e consolidação (02/12)
@@ -16,14 +16,21 @@ Atualizado: 04/12/2026 · Quadro: https://trello.com/b/LNj0XSvu/meu-quadro-do-tr
 - 18 Tecnologias (`entregaveis/tecnologias.md`)
 - 25 Problem statement e persona (`entregaveis/secao0-contexto-ajustes.md`)
 - 17 Acabamento de UI: visual v1.2.1, logo WV e fonte BB local (movido para Homologado em 04/12)
+- 14 e 15 Protótipo v2 e v2.1 (06/12) e iterações documentadas, com prints antes e depois em `testes/prints/v2/` (`testes/prints-v2.js`)
+- 16 Solução funcional v2.1 publicada; acessibilidade medida (axe 19 → 0 violações; Lighthouse 96 → 100)
+- 19 Testes funcionais: 12 de 12 casos em 3 tamanhos de tela (`testes/funcionais.js`)
+- 20 Desempenho: 8 toques e 5 telas até o pedido; Lighthouse 100/100/100 no site publicado (`testes/desempenho.js`)
+- 21 Ajustes consolidados (Tabela 17 do relatório)
 
 ## Em andamento
 - ✅ Publicado: https://danmelo7.github.io/primeiro-cartao-prototipo/ (repo: https://github.com/danmelo7/primeiro-cartao-prototipo)
 - Testes de usabilidade (D e G, 05 e 06/12). **App v1.4 (05/12):** atalhos fora do escopo (Pix, Abrir conta, Ajuda) sombreados com etiqueta "Em breve" e confete na aprovação do cartão. **App v1.3 (05/12):** teste autoaplicado pelo link com código (`?teste=1&p=P1`), 4 tarefas (T1 oferta+pedido, T2 recusa da Bia preenchida pelo botão, T3 descontos, T4 trilha), faixa de teste de alto contraste, questionário final com perfil, envio por WhatsApp, barra de rolagem arrastável e visual com ondas. Convite e dúvidas: `pesquisa/roteiro-participante.md`. Kit do teste em PDF (4 páginas) e vídeo de simulação refeitos para o fluxo v1.3 em 05/12. Código TESTE para ensaios
-- 26 Relatório (Entregável 1): esqueleto em `entregaveis/relatorio/TC-Fase3-Grupo33-Relatorio.docx` (04/12), gerado por `tools/relatorio/gerar-relatorio.js`. Conteúdo pronto nas seções 0, 1.1, 2.1, 2.2 e 3.3 (parcial); pendências em caixas amarelas e itens a confirmar em caixas azuis
+- ✅ Testes de usabilidade aplicados em 05 e 06/12 com 6 participantes (P1 a P6, app v1.4.1). Brutos e versão tratada em `pesquisa/brutos/` (fora do Git); tratamento validado pelo Danilo em 06/12 e gerado por `tools/pesquisa/tratar-resultados.js`. Seção 1.2 do relatório preenchida. Fonte BB no site publicado via segredos do GitHub (v1.4.1)
+- 26 Relatório (Entregável 1): `entregaveis/relatorio/TC-Fase3-Grupo33-Relatorio.docx`, gerado por `tools/relatorio/gerar-relatorio.js`. Em 06/12 todas as seções têm conteúdo; restam caixas azuis (a confirmar) e o Anexo A (texto do questionário)
+- 22 a 24 Checklist, metas e plano de lançamento: propostos no relatório (seção 3.3), aguardando validação do Danilo
 
 ## Backlog
-14 a 16, 19 a 24, 26 a 28
+27 e 28 (roteiro e gravação do vídeo, depois que tudo estiver concluído)
 
 ## Trello (atualizado em 04/12, 12h50)
 Comentários com links nos cards 2, 3, 5, 6, 12, 13, 14, 15, 17, 18 e 25. **Pendente (Danilo):** anexar à mão no card 5 o Kit em PDF e o vídeo de simulação, que ficam em `pesquisa/`. O conector do Trello não envia arquivos.
@@ -52,7 +59,7 @@ Comentários com links nos cards 2, 3, 5, 6, 12, 13, 14, 15, 17, 18 e 25. **Pend
 ## Bloqueios / dependências
 - (resolvido) Login no GitHub feito em 04/12 (conta danmelo7).
 - (resolvido) Roteiro das entrevistas e feedback da Fase 2 recebidos. Questionário: link do Google Forms recebido (anexo a montar).
-- Participantes dos testes de usabilidade (3 a 5), a convidar por D e G.
+- (resolvido) Participantes dos testes de usabilidade: 6 (P1 a P6), em 05 e 06/12.
 - (resolvido) Manual da marca analisado em 04/12. Fonte proprietária: só uso local (ver decisões).
 
 ## Feedback da Fase 2 (nota 90/90) · o que a Fase 3 precisa responder
