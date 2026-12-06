@@ -1,0 +1,384 @@
+{
+  "data": "2026-12-06T23:23:23.306Z",
+  "navegador": "158.0.8127.108",
+  "jornada": {
+    "v1": {
+      "toques_ate_enviar": 8,
+      "telas_ate_enviar": 5,
+      "caminho": "home > oferta > pedido/1 > pedido/2 > pedido/3 > analise",
+      "campos_digitados": 5,
+      "espera_resposta_s": 1.84
+    },
+    "v2": {
+      "toques_ate_enviar": 8,
+      "telas_ate_enviar": 5,
+      "caminho": "home > oferta > pedido/1 > pedido/2 > pedido/3 > analise",
+      "campos_digitados": 5,
+      "espera_resposta_s": 1.834
+    }
+  },
+  "axe": {
+    "v1": {
+      "telas": 12,
+      "violacoes_por_impacto": {
+        "serious": 6,
+        "moderate": 13
+      },
+      "regras": {
+        "color-contrast": {
+          "impacto": "serious",
+          "ajuda": "Elements must meet minimum color contrast ratio thresholds",
+          "telas": 2,
+          "nos": 6
+        },
+        "region": {
+          "impacto": "moderate",
+          "ajuda": "All page content should be contained by landmarks",
+          "telas": 12,
+          "nos": 12
+        },
+        "heading-order": {
+          "impacto": "moderate",
+          "ajuda": "Heading levels should only increase by one",
+          "telas": 1,
+          "nos": 1
+        },
+        "aria-prohibited-attr": {
+          "impacto": "serious",
+          "ajuda": "Elements must only use permitted ARIA attributes",
+          "telas": 4,
+          "nos": 4
+        }
+      },
+      "por_tela": {
+        "#/home": [
+          {
+            "id": "color-contrast",
+            "impacto": "serious",
+            "nos": 3,
+            "ajuda": "Elements must meet minimum color contrast ratio thresholds"
+          },
+          {
+            "id": "region",
+            "impacto": "moderate",
+            "nos": 1,
+            "ajuda": "All page content should be contained by landmarks"
+          }
+        ],
+        "#/busca?q=cartão": [
+          {
+            "id": "color-contrast",
+            "impacto": "serious",
+            "nos": 3,
+            "ajuda": "Elements must meet minimum color contrast ratio thresholds"
+          },
+          {
+            "id": "heading-order",
+            "impacto": "moderate",
+            "nos": 1,
+            "ajuda": "Heading levels should only increase by one"
+          },
+          {
+            "id": "region",
+            "impacto": "moderate",
+            "nos": 1,
+            "ajuda": "All page content should be contained by landmarks"
+          }
+        ],
+        "#/oferta": [
+          {
+            "id": "region",
+            "impacto": "moderate",
+            "nos": 1,
+            "ajuda": "All page content should be contained by landmarks"
+          }
+        ],
+        "#/pedido/1": [
+          {
+            "id": "aria-prohibited-attr",
+            "impacto": "serious",
+            "nos": 1,
+            "ajuda": "Elements must only use permitted ARIA attributes"
+          },
+          {
+            "id": "region",
+            "impacto": "moderate",
+            "nos": 1,
+            "ajuda": "All page content should be contained by landmarks"
+          }
+        ],
+        "#/pedido/2": [
+          {
+            "id": "aria-prohibited-attr",
+            "impacto": "serious",
+            "nos": 1,
+            "ajuda": "Elements must only use permitted ARIA attributes"
+          },
+          {
+            "id": "region",
+            "impacto": "moderate",
+            "nos": 1,
+            "ajuda": "All page content should be contained by landmarks"
+          }
+        ],
+        "#/pedido/3": [
+          {
+            "id": "aria-prohibited-attr",
+            "impacto": "serious",
+            "nos": 1,
+            "ajuda": "Elements must only use permitted ARIA attributes"
+          },
+          {
+            "id": "region",
+            "impacto": "moderate",
+            "nos": 1,
+            "ajuda": "All page content should be contained by landmarks"
+          }
+        ],
+        "#/pedido/1 (com erros)": [
+          {
+            "id": "aria-prohibited-attr",
+            "impacto": "serious",
+            "nos": 1,
+            "ajuda": "Elements must only use permitted ARIA attributes"
+          },
+          {
+            "id": "region",
+            "impacto": "moderate",
+            "nos": 1,
+            "ajuda": "All page content should be contained by landmarks"
+          }
+        ],
+        "#/recusa": [
+          {
+            "id": "region",
+            "impacto": "moderate",
+            "nos": 1,
+            "ajuda": "All page content should be contained by landmarks"
+          }
+        ],
+        "#/aprovado": [
+          {
+            "id": "region",
+            "impacto": "moderate",
+            "nos": 1,
+            "ajuda": "All page content should be contained by landmarks"
+          }
+        ],
+        "#/cartao": [
+          {
+            "id": "region",
+            "impacto": "moderate",
+            "nos": 1,
+            "ajuda": "All page content should be contained by landmarks"
+          }
+        ],
+        "#/trilha": [
+          {
+            "id": "region",
+            "impacto": "moderate",
+            "nos": 1,
+            "ajuda": "All page content should be contained by landmarks"
+          }
+        ],
+        "#/limite-menor": [
+          {
+            "id": "region",
+            "impacto": "moderate",
+            "nos": 1,
+            "ajuda": "All page content should be contained by landmarks"
+          }
+        ]
+      }
+    },
+    "v2": {
+      "telas": 12,
+      "violacoes_por_impacto": {},
+      "regras": {},
+      "por_tela": {
+        "#/home": [],
+        "#/busca?q=cartão": [],
+        "#/oferta": [],
+        "#/pedido/1": [],
+        "#/pedido/2": [],
+        "#/pedido/3": [],
+        "#/pedido/1 (com erros)": [],
+        "#/recusa": [],
+        "#/aprovado": [],
+        "#/cartao": [],
+        "#/trilha": [],
+        "#/limite-menor": []
+      }
+    }
+  },
+  "lighthouse": {
+    "v1_local": {
+      "rodadas": [
+        {
+          "performance": 94,
+          "acessibilidade": 96,
+          "boas_praticas": 100,
+          "fcp_s": 1.55,
+          "lcp_s": 3.01,
+          "tti_s": 3.01,
+          "tbt_ms": 0,
+          "cls": 0.025,
+          "peso_kb": 321,
+          "falhas_acess": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        },
+        {
+          "performance": 94,
+          "acessibilidade": 96,
+          "boas_praticas": 100,
+          "fcp_s": 1.66,
+          "lcp_s": 3.02,
+          "tti_s": 3.02,
+          "tbt_ms": 0,
+          "cls": 0.025,
+          "peso_kb": 321,
+          "falhas_acess": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        },
+        {
+          "performance": 93,
+          "acessibilidade": 96,
+          "boas_praticas": 100,
+          "fcp_s": 1.45,
+          "lcp_s": 3.06,
+          "tti_s": 3.06,
+          "tbt_ms": 100,
+          "cls": 0.025,
+          "peso_kb": 321,
+          "falhas_acess": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        }
+      ],
+      "mediana": {
+        "performance": 94,
+        "acessibilidade": 96,
+        "boas_praticas": 100,
+        "fcp_s": 1.55,
+        "lcp_s": 3.02,
+        "tti_s": 3.02,
+        "tbt_ms": 0,
+        "cls": 0.025,
+        "peso_kb": 321
+      },
+      "falhas_acess": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    "v2_local": {
+      "rodadas": [
+        {
+          "performance": 94,
+          "acessibilidade": 100,
+          "boas_praticas": 100,
+          "fcp_s": 1.4,
+          "lcp_s": 3.01,
+          "tti_s": 3.01,
+          "tbt_ms": 100,
+          "cls": 0.025,
+          "peso_kb": 322,
+          "falhas_acess": []
+        },
+        {
+          "performance": 94,
+          "acessibilidade": 100,
+          "boas_praticas": 100,
+          "fcp_s": 1.53,
+          "lcp_s": 3.01,
+          "tti_s": 3.01,
+          "tbt_ms": 0,
+          "cls": 0.025,
+          "peso_kb": 322,
+          "falhas_acess": []
+        },
+        {
+          "performance": 94,
+          "acessibilidade": 100,
+          "boas_praticas": 100,
+          "fcp_s": 1.64,
+          "lcp_s": 3.01,
+          "tti_s": 3.01,
+          "tbt_ms": 0,
+          "cls": 0.025,
+          "peso_kb": 322,
+          "falhas_acess": []
+        }
+      ],
+      "mediana": {
+        "performance": 94,
+        "acessibilidade": 100,
+        "boas_praticas": 100,
+        "fcp_s": 1.53,
+        "lcp_s": 3.01,
+        "tti_s": 3.01,
+        "tbt_ms": 0,
+        "cls": 0.025,
+        "peso_kb": 322
+      },
+      "falhas_acess": []
+    },
+    "v2_publicado": {
+      "rodadas": [
+        {
+          "performance": 100,
+          "acessibilidade": 100,
+          "boas_praticas": 100,
+          "fcp_s": 1.33,
+          "lcp_s": 1.33,
+          "tti_s": 1.33,
+          "tbt_ms": 0,
+          "cls": 0.025,
+          "peso_kb": 107,
+          "falhas_acess": []
+        },
+        {
+          "performance": 100,
+          "acessibilidade": 100,
+          "boas_praticas": 100,
+          "fcp_s": 1.09,
+          "lcp_s": 1.5,
+          "tti_s": 1.5,
+          "tbt_ms": 0,
+          "cls": 0.025,
+          "peso_kb": 107,
+          "falhas_acess": []
+        },
+        {
+          "performance": 100,
+          "acessibilidade": 100,
+          "boas_praticas": 100,
+          "fcp_s": 1.12,
+          "lcp_s": 1.51,
+          "tti_s": 1.51,
+          "tbt_ms": 0,
+          "cls": 0.025,
+          "peso_kb": 107,
+          "falhas_acess": []
+        }
+      ],
+      "mediana": {
+        "performance": 100,
+        "acessibilidade": 100,
+        "boas_praticas": 100,
+        "fcp_s": 1.12,
+        "lcp_s": 1.5,
+        "tti_s": 1.5,
+        "tbt_ms": 0,
+        "cls": 0.025,
+        "peso_kb": 107
+      },
+      "falhas_acess": []
+    }
+  }
+}
