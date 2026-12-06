@@ -1,0 +1,289 @@
+{
+  "data": "2026-12-06T23:20:55.707Z",
+  "url": "http://localhost:5173/",
+  "navegador": "158.0.8127.108",
+  "tamanhos": [
+    "Celular 390×844",
+    "Celular pequeno 360×740",
+    "Computador 1280×800"
+  ],
+  "casos": [
+    {
+      "id": "CT01",
+      "funcionalidade": "F1",
+      "caso": "Busca por \"universitário\" encontra a oferta",
+      "resultados": [
+        {
+          "tamanho": "Celular 390×844",
+          "ok": true,
+          "obs": "Resultado único; abriu a oferta do Wave"
+        },
+        {
+          "tamanho": "Celular pequeno 360×740",
+          "ok": true,
+          "obs": "Resultado único; abriu a oferta do Wave"
+        },
+        {
+          "tamanho": "Computador 1280×800",
+          "ok": true,
+          "obs": "Resultado único; abriu a oferta do Wave"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "CT02",
+      "funcionalidade": "F2",
+      "caso": "Pedido completo com dados válidos",
+      "resultados": [
+        {
+          "tamanho": "Celular 390×844",
+          "ok": true,
+          "obs": "Aprovado com R$ 1.000 (faixa de R$ 2.001 a R$ 4.000)"
+        },
+        {
+          "tamanho": "Celular pequeno 360×740",
+          "ok": true,
+          "obs": "Aprovado com R$ 1.000 (faixa de R$ 2.001 a R$ 4.000)"
+        },
+        {
+          "tamanho": "Computador 1280×800",
+          "ok": true,
+          "obs": "Aprovado com R$ 1.000 (faixa de R$ 2.001 a R$ 4.000)"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "CT03",
+      "funcionalidade": "F2",
+      "caso": "CPF inválido ou campo vazio",
+      "resultados": [
+        {
+          "tamanho": "Celular 390×844",
+          "ok": true,
+          "obs": "Erro junto ao campo (\"CPF inválido. Confira os 11 números.\"); não avança; foco no campo com erro (email)"
+        },
+        {
+          "tamanho": "Celular pequeno 360×740",
+          "ok": true,
+          "obs": "Erro junto ao campo (\"CPF inválido. Confira os 11 números.\"); não avança; foco no campo com erro (email)"
+        },
+        {
+          "tamanho": "Computador 1280×800",
+          "ok": true,
+          "obs": "Erro junto ao campo (\"CPF inválido. Confira os 11 números.\"); não avança; foco no campo com erro (email)"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "CT04",
+      "funcionalidade": "F2",
+      "caso": "Idade fora de 18 a 29 anos",
+      "resultados": [
+        {
+          "tamanho": "Celular 390×844",
+          "ok": true,
+          "obs": "Recusa por idade; botão \"Corrigir a data\" volta ao passo 1"
+        },
+        {
+          "tamanho": "Celular pequeno 360×740",
+          "ok": true,
+          "obs": "Recusa por idade; botão \"Corrigir a data\" volta ao passo 1"
+        },
+        {
+          "tamanho": "Computador 1280×800",
+          "ok": true,
+          "obs": "Recusa por idade; botão \"Corrigir a data\" volta ao passo 1"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "CT05",
+      "funcionalidade": "F2",
+      "caso": "CPF com pendência",
+      "resultados": [
+        {
+          "tamanho": "Celular 390×844",
+          "ok": true,
+          "obs": "Recusa com passos para regularizar e nova análise em 30 dias; \"Me avise\" confirmado (Pronto, vamos te avisar)"
+        },
+        {
+          "tamanho": "Celular pequeno 360×740",
+          "ok": true,
+          "obs": "Recusa com passos para regularizar e nova análise em 30 dias; \"Me avise\" confirmado (Pronto, vamos te avisar)"
+        },
+        {
+          "tamanho": "Computador 1280×800",
+          "ok": true,
+          "obs": "Recusa com passos para regularizar e nova análise em 30 dias; \"Me avise\" confirmado (Pronto, vamos te avisar)"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "CT06",
+      "funcionalidade": "F2",
+      "caso": "Escolha de limite menor no pedido",
+      "resultados": [
+        {
+          "tamanho": "Celular 390×844",
+          "ok": true,
+          "obs": "Aprovado com R$ 400, mostrando que R$ 1.000 estão disponíveis"
+        },
+        {
+          "tamanho": "Celular pequeno 360×740",
+          "ok": true,
+          "obs": "Aprovado com R$ 400, mostrando que R$ 1.000 estão disponíveis"
+        },
+        {
+          "tamanho": "Computador 1280×800",
+          "ok": true,
+          "obs": "Aprovado com R$ 400, mostrando que R$ 1.000 estão disponíveis"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "CT07",
+      "funcionalidade": "F3",
+      "caso": "Toque em \"Tenho interesse\"",
+      "resultados": [
+        {
+          "tamanho": "Celular 390×844",
+          "ok": true,
+          "obs": "Botão vira \"Anotado\" e o evento de interesse é gravado"
+        },
+        {
+          "tamanho": "Celular pequeno 360×740",
+          "ok": true,
+          "obs": "Botão vira \"Anotado\" e o evento de interesse é gravado"
+        },
+        {
+          "tamanho": "Computador 1280×800",
+          "ok": true,
+          "obs": "Botão vira \"Anotado\" e o evento de interesse é gravado"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "CT08",
+      "funcionalidade": "F4",
+      "caso": "Pedir limite menor válido e inválido",
+      "resultados": [
+        {
+          "tamanho": "Celular 390×844",
+          "ok": true,
+          "obs": "Recusa R$ 50 e R$ 1.500; aceita R$ 500 e confirma na trilha"
+        },
+        {
+          "tamanho": "Celular pequeno 360×740",
+          "ok": true,
+          "obs": "Recusa R$ 50 e R$ 1.500; aceita R$ 500 e confirma na trilha"
+        },
+        {
+          "tamanho": "Computador 1280×800",
+          "ok": true,
+          "obs": "Recusa R$ 50 e R$ 1.500; aceita R$ 500 e confirma na trilha"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "CT09",
+      "funcionalidade": "F1 (v2)",
+      "caso": "Cliente com cartão busca \"cartão\"",
+      "resultados": [
+        {
+          "tamanho": "Celular 390×844",
+          "ok": true,
+          "obs": "Resultado \"Meu cartão Wave · ativo\" leva ao cartão, não à oferta"
+        },
+        {
+          "tamanho": "Celular pequeno 360×740",
+          "ok": true,
+          "obs": "Resultado \"Meu cartão Wave · ativo\" leva ao cartão, não à oferta"
+        },
+        {
+          "tamanho": "Computador 1280×800",
+          "ok": true,
+          "obs": "Resultado \"Meu cartão Wave · ativo\" leva ao cartão, não à oferta"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "CT10",
+      "funcionalidade": "F2 (v2)",
+      "caso": "Cliente com cartão abre a oferta ou o pedido",
+      "resultados": [
+        {
+          "tamanho": "Celular 390×844",
+          "ok": true,
+          "obs": "Mostra \"Você já tem o Wave\" e \"Abrir meu cartão\"; o pedido não reabre"
+        },
+        {
+          "tamanho": "Celular pequeno 360×740",
+          "ok": true,
+          "obs": "Mostra \"Você já tem o Wave\" e \"Abrir meu cartão\"; o pedido não reabre"
+        },
+        {
+          "tamanho": "Computador 1280×800",
+          "ok": true,
+          "obs": "Mostra \"Você já tem o Wave\" e \"Abrir meu cartão\"; o pedido não reabre"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "CT11",
+      "funcionalidade": "F3 (v2)",
+      "caso": "Interesse nos descontos pela oferta e pelo atalho",
+      "resultados": [
+        {
+          "tamanho": "Celular 390×844",
+          "ok": true,
+          "obs": "Interesse registrado na oferta; atalho abre o cartão nos descontos (lista visível: não)"
+        },
+        {
+          "tamanho": "Celular pequeno 360×740",
+          "ok": true,
+          "obs": "Interesse registrado na oferta; atalho abre o cartão nos descontos (lista visível: não)"
+        },
+        {
+          "tamanho": "Computador 1280×800",
+          "ok": true,
+          "obs": "Interesse registrado na oferta; atalho abre o cartão nos descontos (lista visível: não)"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "CT12",
+      "funcionalidade": "Modo teste (v2)",
+      "caso": "App travado até tocar em \"Começar\"",
+      "resultados": [
+        {
+          "tamanho": "Celular 390×844",
+          "ok": true,
+          "obs": "Antes de \"Começar\" o app não responde; depois, libera"
+        },
+        {
+          "tamanho": "Celular pequeno 360×740",
+          "ok": true,
+          "obs": "Antes de \"Começar\" o app não responde; depois, libera"
+        },
+        {
+          "tamanho": "Computador 1280×800",
+          "ok": true,
+          "obs": "Antes de \"Começar\" o app não responde; depois, libera"
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "aprovados": 12
+}

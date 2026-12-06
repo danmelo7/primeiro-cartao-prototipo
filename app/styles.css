@@ -186,7 +186,7 @@ input[aria-invalid="true"] { border-color: var(--err); }
 .pill { font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 
 .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-top: 0; box-shadow: 0 -4px 16px rgba(30,33,99,.06); flex: none; padding-bottom: 4px; }
-.tabbar button { min-height: 60px; border: 0; background: transparent; font-size: 11px; color: #7A7F8C; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.tabbar button { min-height: 60px; border: 0; background: transparent; font-size: 11px; color: #5E6371; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
 .tabbar button[aria-current="page"] { color: var(--brand); font-weight: 600; }
 
 .loader { width: 44px; height: 44px; border: 3px solid var(--brand-soft-2); border-top-color: var(--brand); border-radius: 50%; animation: spin 0.9s linear infinite; margin: 32px auto 16px; }
@@ -320,7 +320,7 @@ body.has-testbar [data-fill] { background: #FCFC30 !important; color: #0B0E3F; b
 .scale.yn { grid-template-columns: repeat(2, 1fr); }
 
 /* ===== v1.4: atalhos ainda não disponíveis e comemoração na aprovação ===== */
-.shortcut.soon { position: relative; background: #ECEEF5; box-shadow: none; color: #8A8FA0; cursor: default; }
+.shortcut.soon { position: relative; background: #ECEEF5; box-shadow: none; color: #5E6371; cursor: default; }
 .shortcut.soon:hover { background: #ECEEF5; }
 .shortcuts .shortcut.soon .icon { background: #DFE2EC; color: #9AA0B2; }
 .soon-tag { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .2px;
@@ -336,3 +336,6 @@ body.test-locked #app { pointer-events: none; opacity: .4; filter: saturate(.5);
 body.test-locked #phone::after { content: "Leia a tarefa na faixa e toque em Começar"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   width: max-content; max-width: 80%; text-align: center; background: #0B0E3F; color: #fff; font-weight: 700; font-size: 15px; line-height: 1.35;
   padding: 12px 18px; border-radius: 14px; border: 2px solid #FCFC30; box-shadow: 0 6px 20px rgba(0,0,0,.25); z-index: 40; pointer-events: none; }
+
+/* v2.1: acessibilidade */
+.card h2.as-h3 { font-size: 15px; margin: 0 0 2px; font-weight: 700; color: var(--ink); }

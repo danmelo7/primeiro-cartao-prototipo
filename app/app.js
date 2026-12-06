@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  const VERSION = 'v2.0';  // v1.4.1 + ajustes dos testes: cliente não cai na oferta, descontos com interesse em qualquer lugar, atalho Descontos, teste travado até Começar
+  const VERSION = 'v2.1';  // v2.0 (ajustes dos testes de usabilidade) + v2.1 (acessibilidade: contraste, rótulos e marcos)
   const KEY_STATE = 'pc_state';
   const KEY_EVENTS = 'pc_events';
   const KEY_TEST = 'pc_test_results';
@@ -110,7 +110,7 @@
         <h1>${title}</h1>
       </div>
       ${sub ? `<p>${sub}</p>` : ''}
-      ${opts.step ? `<div class="steps" aria-label="Passo ${opts.step} de 3">${[1, 2, 3].map((i) => `<i class="${i <= opts.step ? 'on' : ''}"></i>`).join('')}</div>` : ''}
+      ${opts.step ? `<div class="steps" role="img" aria-label="Passo ${opts.step} de 3">${[1, 2, 3].map((i) => `<i class="${i <= opts.step ? 'on' : ''}"></i>`).join('')}</div>` : ''}
     </header>`;
   }
   function tabbar(current) {
@@ -138,11 +138,11 @@
         <p>Para quem tem de 18 a 29 anos. Anuidade zero, limite inicial de até ${brl(1500)} e descontos em apps que você já usa. Resposta na hora.</p>
         <button class="btn primary" data-go="#/oferta" data-track="home_offer_click">Ver oferta</button></section>`}
       <div class="shortcuts" aria-label="Atalhos">
-        <button class="shortcut soon" data-soon aria-label="Pix, em breve">${ic('pix')}Pix<em class="soon-tag" aria-hidden="true">Em breve</em></button>
+        <button class="shortcut soon" data-soon>${ic('pix')}Pix <em class="soon-tag">Em breve</em></button>
         ${has ? `<button class="shortcut" data-go="#/cartao/descontos">${ic('bag')}Descontos</button>`
-          : `<button class="shortcut soon" data-soon aria-label="Abrir conta, em breve">${ic('userplus')}Abrir conta<em class="soon-tag" aria-hidden="true">Em breve</em></button>`}
+          : `<button class="shortcut soon" data-soon>${ic('userplus')}Abrir conta <em class="soon-tag">Em breve</em></button>`}
         <button class="shortcut" data-go="${has ? '#/cartao' : '#/oferta'}">${ic('card')}Cartões</button>
-        <button class="shortcut soon" data-soon aria-label="Ajuda, em breve">${ic('help')}Ajuda<em class="soon-tag" aria-hidden="true">Em breve</em></button>
+        <button class="shortcut soon" data-soon>${ic('help')}Ajuda <em class="soon-tag">Em breve</em></button>
       </div>
       <section class="card flat"><div><p class="eyebrow">Dica</p><p style="color:var(--ink)">Fatura em dia e cartão no dia a dia: é isso que faz o seu limite crescer.</p></div></section>
     </div>${tabbar('home')}`;
@@ -164,10 +164,10 @@
         ${state.stage === 'approved'
           ? `<button class="card" style="text-align:left;border:0;cursor:pointer;display:flex;gap:12px;align-items:center;font:inherit" data-go="#/cartao" data-track="search_result_click">
           <span class="perk" style="padding:0;border:0"><span class="ic">${ic('card')}</span></span>
-          <span style="flex:1"><h3>Meu cartão ${PRODUCT} · ativo</h3><p>Limite, fatura, descontos em apps e trilha do limite.</p></span>${ic('chevron', 'sm')}</button>`
+          <span style="flex:1"><h2 class="as-h3">Meu cartão ${PRODUCT} · ativo</h2><p>Limite, fatura, descontos em apps e trilha do limite.</p></span>${ic('chevron', 'sm')}</button>`
           : `<button class="card" style="text-align:left;border:0;cursor:pointer;display:flex;gap:12px;align-items:center;font:inherit" data-go="#/oferta" data-track="search_result_click">
           <span class="perk" style="padding:0;border:0"><span class="ic">${ic('card')}</span></span>
-          <span style="flex:1"><h3>${PRODUCT} · anuidade zero</h3><p>Primeiro cartão para quem tem de 18 a 29 anos, sem abrir conta corrente.</p></span>${ic('chevron', 'sm')}</button>`}`
+          <span style="flex:1"><h2 class="as-h3">${PRODUCT} · anuidade zero</h2><p>Primeiro cartão para quem tem de 18 a 29 anos, sem abrir conta corrente.</p></span>${ic('chevron', 'sm')}</button>`}`
       : `<div class="empty" role="status">${ic('search', 'lg')}<p><b>Nada encontrado para “${esc(q)}”.</b></p><p>Tente “cartão” ou “crédito”.</p></div>`}
     </div>${tabbar('busca')}`;
   };
